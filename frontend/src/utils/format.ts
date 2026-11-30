@@ -1,5 +1,5 @@
 import { addDays, addMinutes, differenceInCalendarDays, format } from 'date-fns';
-import { TODAY_DATE } from '../config';
+import { CANCEL_BEFORE_HOURS, TODAY_DATE } from '../config';
 import type { BookingStatus, MembershipPlan } from '../types';
 import { dateLocale, t, type Key } from '../i18n';
 
@@ -40,6 +40,9 @@ export const overlaps = (aStart: string, aEnd: string, bStart: string, bEnd: str
   aStart < bEnd && bStart < aEnd;
 
 export const hourLabel = (h: number) => `${pad(h)}:00`;
+
+/** Can a member still cancel? Not when the booking starts in less than CANCEL_BEFORE_HOURS (the backend checks this too). */
+export const canCancelNow = (start: string) => parseLocal(start).getTime() - Date.now() >= CANCEL_BEFORE_HOURS * 3_600_000;
 
 export const ALL_STATUSES: BookingStatus[] = ['pending', 'confirmed', 'completed', 'no_show', 'cancelled', 'expired'];
 

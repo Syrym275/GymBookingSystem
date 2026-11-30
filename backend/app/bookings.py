@@ -15,6 +15,10 @@ from .verification import ensure_email_verified
 
 router = APIRouter(prefix="/bookings", tags=["Bookings"])
 
+# Members cannot cancel a booking that starts in less than this many hours.
+# Staff (reception, admin) can still cancel, for emergencies.
+CANCEL_BEFORE_HOURS = 2
+
 
 @router.get("/availability")
 def booking_availability(
@@ -424,12 +428,13 @@ def cancel_booking(
 
                 cursor.execute(
                     """
-                    SELECT status
+                    SELECT status,
+                           start_time < LOCALTIMESTAMP + %s * INTERVAL '1 hour' AS too_late
                     FROM bookings
                     WHERE booking_id = %s
                     FOR UPDATE
                     """,
-                    (booking_id,),
+                    (CANCEL_BEFORE_HOURS, booking_id),
                 )
                 existing = cursor.fetchone()
 
@@ -443,6 +448,12 @@ def cancel_booking(
                     raise HTTPException(
                         status_code=409,
                         detail="Only pending or paid bookings can be cancelled.",
+                    )
+
+                if user.role == "member" and existing.get("too_late"):
+                    raise HTTPException(
+                        status_code=409,
+                        detail=f"Bookings cannot be cancelled less than {CANCEL_BEFORE_HOURS} hours before they start.",
                     )
 
                 cursor.execute(

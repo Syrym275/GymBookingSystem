@@ -90,6 +90,7 @@ const MESSAGES: Record<string, { ru: string; kz: string }> = {
   "Only confirmed sessions that have ended can be marked attended.": { ru: "Отметить посещение можно только у подтверждённых и уже закончившихся занятий.", kz: "Қатысуды тек расталған және аяқталған сабақтарға белгілеуге болады." },
   "Only members and administrators can make payments.": { ru: "Оплачивать могут только участники и администраторы.", kz: "Тек мүшелер мен әкімшілер төлей алады." },
   "Only paid (confirmed) bookings can be checked in.": { ru: "Отметить можно только оплаченные (подтверждённые) брони.", kz: "Тек төленген (расталған) броньдарды белгілеуге болады." },
+  "Bookings cannot be cancelled less than 2 hours before they start.": { ru: "Бронь нельзя отменить менее чем за 2 часа до начала.", kz: "Басталуына 2 сағаттан аз қалғанда броньнан бас тартуға болмайды." },
   "Only pending or paid bookings can be cancelled.": { ru: "Отменить можно только неоплаченные или оплаченные брони.", kz: "Тек төленбеген немесе төленген броньдардан бас тартуға болады." },
   "Password is too long. Use at most 72 bytes (about 36 non-Latin letters).": { ru: "Пароль слишком длинный: не больше 72 байт (около 36 букв кириллицы).", kz: "Құпиясөз тым ұзын: 72 байттан аспауы керек (шамамен 36 кирилл әрпі)." },
   "Password must be at least 6 characters.": { ru: "Пароль должен быть не короче 6 символов.", kz: "Құпиясөз кемінде 6 таңба болуы керек." },

@@ -6,6 +6,7 @@ import { StatusBadge } from '../../components/StatusBadge';
 import { EmptyState, ErrorNote, Loading } from '../../components/ui';
 import { useAsync } from '../../hooks/useAsync';
 import { bkNumber, fmtDate, kzt, timeOf } from '../../utils/format';
+import { CANCEL_BEFORE_HOURS } from '../../config';
 import { useT, type Key } from '../../i18n';
 
 export default function Confirmation() {
@@ -86,9 +87,13 @@ export default function Confirmation() {
         </dl>
       </div>
 
-      <div className="mt-6 flex flex-wrap justify-center gap-3">
+      <p className="mt-4 text-center text-xs text-ink/60">{t('confirm.cancelRule', { hours: CANCEL_BEFORE_HOURS })}</p>
+      <div className="mt-4 flex flex-wrap justify-center gap-3">
         <Link to="/member/bookings" className="btn-primary">
           {t('nav.myBookings')}
+        </Link>
+        <Link to="/member/book" className="btn-secondary">
+          {t('confirm.bookAnother')}
         </Link>
         <Link to="/member" className="btn-ghost">
           {t('confirm.backDash')}

@@ -8,11 +8,12 @@ import { GroupDialog } from '../../components/GroupDialog';
 import { PaidBadge, StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { EmptyState, ErrorNote, Loading, PageHeader } from '../../components/ui';
-import { TODAY } from '../../config';
+import { CANCEL_BEFORE_HOURS, TODAY } from '../../config';
 import { useAsync } from '../../hooks/useAsync';
 import type { BookingStatus, BookingView } from '../../types';
-import { ALL_STATUSES, STATUS_LABEL, bkNumber, fmtRange, kzt } from '../../utils/format';
+import { ALL_STATUSES, STATUS_LABEL, bkNumber, canCancelNow, fmtRange, kzt } from '../../utils/format';
 import { useT, type Key } from '../../i18n';
+import { msg } from '../../i18n/messages';
 
 export default function MyBookings() {
   const { t } = useT();
@@ -36,7 +37,7 @@ export default function MyBookings() {
 
   return (
     <div>
-      <PageHeader title={t('nav.myBookings')} />
+      <PageHeader title={t('nav.myBookings')} subtitle={t('mybook.rule', { hours: CANCEL_BEFORE_HOURS })} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-xl border border-line bg-white p-1">
           {(['upcoming', 'past'] as const).map((tb) => (
@@ -84,6 +85,9 @@ export default function MyBookings() {
                   <span className="ml-2 text-xs font-normal text-ink/50">{bookingTypeLabel(b.booking_type)}</span>
                 </p>
                 <p className="text-sm text-ink/60">{fmtRange(b.start_time, b.end_time)}</p>
+                {canCancel(b) && !canCancelNow(b.start_time) && (
+                  <p className="mt-0.5 text-xs text-ink/50">{t('mybook.tooLate', { hours: CANCEL_BEFORE_HOURS })}</p>
+                )}
               </button>
               <span className="text-sm font-bold">{kzt(b.price_kzt)}</span>
               <PaidBadge status={b.status} />
@@ -100,7 +104,12 @@ export default function MyBookings() {
                   </button>
                 )}
                 {canCancel(b) && (
-                  <button className="btn-danger btn-sm" onClick={() => setToCancel(b)}>
+                  <button
+                    className="btn-danger btn-sm disabled:cursor-not-allowed disabled:opacity-40"
+                    disabled={!canCancelNow(b.start_time)}
+                    title={canCancelNow(b.start_time) ? undefined : t('mybook.tooLate', { hours: CANCEL_BEFORE_HOURS })}
+                    onClick={() => setToCancel(b)}
+                  >
                     {t('mybook.cancel')}
                   </button>
                 )}
@@ -133,7 +142,7 @@ export default function MyBookings() {
             toast.success(t('mybook.cancelled', { id: bkNumber(toCancel.booking_id) }));
             reload();
           } catch (e) {
-            toast.error(e instanceof Error ? e.message : t('mybook.cancelFailed'));
+            toast.error(e instanceof Error ? msg(e.message) : t('mybook.cancelFailed'));
           }
           setToCancel(null);
         }}

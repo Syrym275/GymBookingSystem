@@ -9,8 +9,10 @@ import { useToast } from '../../components/Toast';
 import { EmptyState, ErrorNote, Loading, PageHeader } from '../../components/ui';
 import { useAsync } from '../../hooks/useAsync';
 import type { PaymentMethod } from '../../types';
-import { bkNumber, fmtDate, kzt, pad, timeOf } from '../../utils/format';
+import { bkNumber, canCancelNow, fmtDate, kzt, pad, timeOf } from '../../utils/format';
+import { CANCEL_BEFORE_HOURS } from '../../config';
 import { useT, type Key } from '../../i18n';
+import { msg } from '../../i18n/messages';
 import { STATUS_LABEL } from '../../utils/format';
 
 // Text: pay.method.<id> / pay.method.<id>.hint
@@ -158,10 +160,15 @@ export default function Payment() {
             <button className="btn-primary" onClick={pay} disabled={busy}>
               {busy ? t('pay.processing') : t('pay.payAmount', { amount: kzt(b.price_kzt) })}
             </button>
-            <button className="btn-ghost" onClick={() => setConfirmCancel(true)} disabled={busy}>
+            <button
+              className="btn-ghost disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => setConfirmCancel(true)}
+              disabled={busy || !canCancelNow(b.start_time)}
+            >
               {t('mybook.cancelBooking')}
             </button>
           </div>
+          {!canCancelNow(b.start_time) && <p className="text-xs text-ink/60">{t('mybook.tooLateUnpaid', { hours: CANCEL_BEFORE_HOURS })}</p>}
         </div>
 
         <div className="card h-fit bg-sun-soft/60">
@@ -213,7 +220,7 @@ export default function Payment() {
             toast.success(t('pay.cancelled'));
             navigate('/member/bookings', { replace: true });
           } catch (e) {
-            toast.error(e instanceof Error ? e.message : t('mybook.cancelFailed'));
+            toast.error(e instanceof Error ? msg(e.message) : t('mybook.cancelFailed'));
             setConfirmCancel(false);
           }
         }}
