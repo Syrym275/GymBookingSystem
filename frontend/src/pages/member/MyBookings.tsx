@@ -1,11 +1,12 @@
 import { bookingTypeLabel, bookingWhat } from '../../utils/bookingKind';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { Info, MoreHorizontal, Users, X } from 'lucide-react';
 import { cancelBooking, listBookings } from '../../api/bookingsApi';
 import { BookingSlip } from '../../components/BookingSlip';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { GroupDialog } from '../../components/GroupDialog';
-import { PaidBadge, StatusBadge } from '../../components/StatusBadge';
+import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { EmptyState, ErrorNote, Loading, PageHeader } from '../../components/ui';
 import { TODAY } from '../../config';
@@ -23,6 +24,7 @@ export default function MyBookings() {
   const [slip, setSlip] = useState<BookingView | null>(null);
   const [toCancel, setToCancel] = useState<BookingView | null>(null);
   const [group, setGroup] = useState<BookingView | null>(null);
+  const [menuFor, setMenuFor] = useState<number | null>(null);
 
   if (error) return <ErrorNote message={error} />;
   if (!data) return <Loading />;
@@ -86,27 +88,38 @@ export default function MyBookings() {
                 <p className="text-sm text-ink/60">{fmtRange(b.start_time, b.end_time)}</p>
               </button>
               <span className="text-sm font-bold">{kzt(b.price_kzt)}</span>
-              <PaidBadge status={b.status} />
               <StatusBadge status={b.status} />
-              <div className="flex gap-2">
+              <div className="flex items-center gap-1">
                 {b.status === 'pending' && b.start_time >= TODAY && (
                   <Link to={`/member/pay/${b.booking_id}`} className="btn-primary btn-sm">
                     {t('mybook.pay')}
                   </Link>
                 )}
-                {canCancel(b) && (
-                  <button className="btn-ghost btn-sm" onClick={() => setGroup(b)}>
-                    {t('group.manage')}
+                <div className="relative">
+                  <button
+                    className="rounded-lg p-1.5 text-ink/60 hover:bg-sun-soft hover:text-ink"
+                    aria-label={t('mybook.more')}
+                    aria-haspopup="menu"
+                    aria-expanded={menuFor === b.booking_id}
+                    onClick={() => setMenuFor(menuFor === b.booking_id ? null : b.booking_id)}
+                  >
+                    <MoreHorizontal size={18} />
                   </button>
-                )}
-                {canCancel(b) && (
-                  <button className="btn-danger btn-sm" onClick={() => setToCancel(b)}>
-                    {t('mybook.cancel')}
-                  </button>
-                )}
-                <button className="btn-ghost btn-sm" onClick={() => setSlip(b)}>
-                  {t('mybook.slip')}
-                </button>
+                  {menuFor === b.booking_id && (
+                    <>
+                      <div className="fixed inset-0 z-10" onClick={() => setMenuFor(null)} />
+                      <div role="menu" className="absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-line bg-white py-1 shadow-lg">
+                        <MenuItem icon={<Info size={15} />} label={t('mybook.slip')} onClick={() => { setMenuFor(null); setSlip(b); }} />
+                        {canCancel(b) && (
+                          <MenuItem icon={<Users size={15} />} label={t('group.manage')} onClick={() => { setMenuFor(null); setGroup(b); }} />
+                        )}
+                        {canCancel(b) && (
+                          <MenuItem danger icon={<X size={15} />} label={t('mybook.cancel')} onClick={() => { setMenuFor(null); setToCancel(b); }} />
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
           ))}
@@ -139,5 +152,18 @@ export default function MyBookings() {
         }}
       />
     </div>
+  );
+}
+
+function MenuItem({ icon, label, onClick, danger }: { icon: ReactNode; label: string; onClick: () => void; danger?: boolean }) {
+  return (
+    <button
+      role="menuitem"
+      onClick={onClick}
+      className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-sun-soft ${danger ? 'text-rose-700' : ''}`}
+    >
+      {icon}
+      {label}
+    </button>
   );
 }
