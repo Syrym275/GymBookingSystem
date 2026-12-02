@@ -316,20 +316,43 @@ def raise_locked(seconds: int) -> None:
     )
 
 
+def raise_ip_locked(seconds: int) -> None:
+    raise HTTPException(
+        status_code=429,
+        detail=login_lockout.ip_lockout_detail(seconds),
+        headers={"Retry-After": str(seconds)},
+    )
+
+
+def client_ip(request: Request) -> str:
+    """The address the request came from.
+
+    uvicorn runs without a proxy in front, so this is the real client and X-Forwarded-For is ignored
+    (anyone can write that header). Behind a reverse proxy, start uvicorn with --proxy-headers and
+    --forwarded-allow-ips set to the proxy's address, and this becomes the client's address again.
+    """
+    return request.client.host if request.client else "unknown"
+
+
 @router.post(
     "/login",
     response_model=CurrentUserResponse,
 )
-def login(input: LoginRequest, response: Response) -> CurrentUserResponse:
+def login(input: LoginRequest, request: Request, response: Response) -> CurrentUserResponse:
     email = input.email.strip().lower()
+    ip = client_ip(request)
 
     try:
         with connect() as connection:
             with connection.cursor() as cursor:
-                # Counted before the password is checked; a locked email is refused without checking it.
-                attempt = login_lockout.begin_attempt(cursor, email)
+                # Counted before the password is checked; a locked address or email is refused without checking it.
+                # The address is checked first, so a blocked address cannot keep locking other people's emails.
+                ip_attempt = login_lockout.begin_ip_attempt(cursor, ip)
+                attempt = None
                 row = None
-                if attempt.locked_seconds is None:
+                if ip_attempt.locked_seconds is None:
+                    attempt = login_lockout.begin_attempt(cursor, email)
+                if attempt is not None and attempt.locked_seconds is None:
                     cursor.execute(
                         """
                         SELECT
@@ -365,7 +388,9 @@ def login(input: LoginRequest, response: Response) -> CurrentUserResponse:
             detail="Login service could not read the account. Check the backend log.",
         ) from None
 
-    # Raised only now, after the block above committed the attempt count.
+    # Raised only now, after the block above committed the attempt counts.
+    if ip_attempt.locked_seconds is not None:
+        raise_ip_locked(ip_attempt.locked_seconds)
     if attempt.locked_seconds is not None:
         raise_locked(attempt.locked_seconds)
 
@@ -375,14 +400,27 @@ def login(input: LoginRequest, response: Response) -> CurrentUserResponse:
             actor_user_id=row[0] if row is not None else None,
             actor_email=email,
             actor_role=row[3] if row is not None else None,
+            details={"ip": ip},
         )
         locked_for = None
+        ip_locked_for = None
         try:
             with connect() as connection:
                 with connection.cursor() as cursor:
+                    ip_locked_for = login_lockout.register_ip_failure(cursor, ip, ip_attempt)
                     locked_for = login_lockout.register_failure(cursor, email, attempt)
         except psycopg.Error:
             logger.exception("Could not lock sign-in")
+        if ip_locked_for is not None:
+            record_separately(
+                "auth.login_ip_locked",
+                actor_email=email,
+                details={"ip": ip, "minutes": login_lockout.IP_LOCKOUT_MINUTES},
+            )
+        if locked_for is not None:
+            record_separately("auth.login_locked", actor_email=email, details={"minutes": login_lockout.LOCKOUT_MINUTES})
+        if ip_locked_for is not None:
+            raise_ip_locked(ip_locked_for)
         if locked_for is not None:
             record_separately("auth.login_locked", actor_email=email, details={"minutes": login_lockout.LOCKOUT_MINUTES})
             raise_locked(locked_for)
@@ -395,6 +433,7 @@ def login(input: LoginRequest, response: Response) -> CurrentUserResponse:
         with connect() as connection:
             with connection.cursor() as cursor:
                 login_lockout.clear(cursor, email)
+                login_lockout.release_ip_attempt(cursor, ip)
     except psycopg.Error:
         logger.exception("Could not reset failed sign-in count")
 

@@ -29,6 +29,7 @@ MIGRATIONS = [
     "trainer_booking_overlap",
     "admin",
     "login_lockout",
+    "login_ip_lockout",
     "combined_booking",
     "group_sessions",
 ]
