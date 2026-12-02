@@ -18,6 +18,7 @@ from .auth import check_new_password, hash_password
 from .bookings import database_error
 from .db import connect, is_valid_email
 from .trainer_notifications import load_session_notice, send_trainer_cancellation_email
+from .waitlist import notify_available_waitlist, send_availability_email
 from .trainer_screening import review_reasons
 from .models import (
     AdminAttention,
@@ -561,6 +562,7 @@ def change_booking_status(
 ) -> AdminBookingResponse:
     """Admin override: cancel, mark attendance, or correct an attendance mistake."""
     trainer_notice = None
+    waitlist_notices = []
     try:
         with connect(row_factory=dict_row) as connection:
             with connection.cursor() as cursor:
@@ -585,6 +587,12 @@ def change_booking_status(
                             (booking_id,),
                         )
                         trainer_notice = load_session_notice(cursor, booking_id)
+                    if new == "cancelled":
+                        cursor.execute(
+                            "SELECT booking_id, booking_type, trainer_id, hall_id, start_time, end_time FROM bookings WHERE booking_id = %s",
+                            (booking_id,),
+                        )
+                        waitlist_notices = notify_available_waitlist(cursor, cursor.fetchone())
                     audit(cursor, admin, "booking.status_changed", "booking", booking_id, **{"from": old, "to": new})
                 cursor.execute(ADMIN_BOOKING_QUERY + " WHERE b.booking_id = %s", (booking_id,))
                 result = _admin_booking(cursor.fetchone())
@@ -595,6 +603,8 @@ def change_booking_status(
     # Queued only after the transaction committed; sent after the response.
     if trainer_notice is not None:
         background.add_task(send_trainer_cancellation_email, trainer_notice)
+    for notice in waitlist_notices:
+        background.add_task(send_availability_email, notice)
     return result
 
 

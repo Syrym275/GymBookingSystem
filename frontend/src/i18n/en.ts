@@ -262,7 +262,8 @@ export const en = {
   "mybook.past": "Past",
   "mybook.pay": "Pay",
   "mybook.released": "The slot will be released for other members.",
-  "mybook.slip": "Slip",
+  "mybook.slip": "Info",
+  "mybook.more": "More actions",
   "mybook.upcoming": "Upcoming",
   "nav.allBookings": "All bookings",
   "nav.area": "{role} area",
@@ -963,6 +964,18 @@ export const en = {
   "mybook.tooLateUnpaid": "This starts in less than {hours} hours, so it can't be cancelled. If it stays unpaid, it is released automatically when the 15-minute hold ends.",
   "confirm.cancelRule": "You can cancel from My bookings up to {hours} hours before the start.",
   "confirm.bookAnother": "Book another session",
+  "waitlist.title": "My waitlist",
+  "waitlist.subtitle": "We’ll email you when a requested time becomes available. Availability can change, so book promptly.",
+  "waitlist.empty": "You have no waitlist requests.",
+  "waitlist.join": "Join waitlist",
+  "waitlist.joinSlot": "Join the waitlist for this time",
+  "waitlist.tapBooked": "Choose a booked time to join its waitlist.",
+  "waitlist.joined": "You joined the waitlist. We’ll email you if it becomes available.",
+  "waitlist.failed": "Could not update the waitlist.",
+  "waitlist.waiting": "Waiting",
+  "waitlist.notified": "Availability email sent",
+  "waitlist.remove": "Remove",
+  "waitlist.removed": "Waitlist request removed.",
 } as const;
 
 export type Key = keyof typeof en;

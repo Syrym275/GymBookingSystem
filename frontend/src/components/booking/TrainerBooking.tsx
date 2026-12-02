@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Dumbbell } from 'lucide-react';
-import { createBooking, getTakenHours } from '../../api/bookingsApi';
+import { createBooking, getTakenHours, joinWaitlist } from '../../api/bookingsApi';
 import type { Suggestion } from '../../api/ApiError';
 import { getTrainerAvailability, listTrainers } from '../../api/trainersApi';
 import { CLOSE_HOUR, OPEN_HOUR, TODAY_DATE } from '../../config';
@@ -13,12 +13,14 @@ import { EmptyState, ErrorNote, Loading } from '../ui';
 import { BookingError } from './BookingError';
 import { useT } from '../../i18n';
 import { specializationLabel } from '../../data/gymData';
+import { useToast } from '../Toast';
 
 const HOURS = Array.from({ length: CLOSE_HOUR - OPEN_HOUR }, (_, i) => OPEN_HOUR + i); // 07..21
 
 /** Book a 60-minute session. Used by members (self) and reception (memberId given). */
 export function TrainerBooking({ memberId, onBooked }: { memberId?: number; onBooked: (b: BookingView) => void }) {
   const { t } = useT();
+  const toast = useToast();
   const trainers = useAsync(() => listTrainers(), []);
   const availability = useAsync(
     () => Promise.all((trainers.data ?? []).map(async (trainer) => [trainer.trainer_id, await getTrainerAvailability(trainer.trainer_id)] as const)),
@@ -35,6 +37,15 @@ export function TrainerBooking({ memberId, onBooked }: { memberId?: number; onBo
   const [takenLoading, setTakenLoading] = useState(false);
   const [takenError, setTakenError] = useState<string | null>(null);
   const [availabilityVersion, setAvailabilityVersion] = useState(0);
+  useEffect(() => {
+    const refresh = () => setAvailabilityVersion((version) => version + 1);
+    window.addEventListener('focus', refresh);
+    const timer = window.setInterval(refresh, 30000);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      window.clearInterval(timer);
+    };
+  }, []);
   useEffect(() => {
     let current = true;
     if (!trainerId) {
@@ -173,7 +184,14 @@ export function TrainerBooking({ memberId, onBooked }: { memberId?: number; onBo
               ) : takenError ? (
                 <ErrorNote message={takenError} />
               ) : (
-                <SlotPicker date={date} hours={HOURS} taken={takenHours} selected={hour} onSelect={setHour} />
+                <SlotPicker date={date} hours={HOURS} taken={takenHours} selected={hour} onSelect={setHour}
+                  onWaitlist={!memberId && trainerId && availabilityByTrainer.get(trainerId)?.state === 'available' ? async (h) => {
+                    try {
+                      await joinWaitlist({ booking_type: 'training', trainer_id: trainerId, hall_id: null, start_time: mk(date, h), end_time: mk(date, h + 1) });
+                      toast.success(t('waitlist.joined'));
+                    } catch (e) { toast.error(e instanceof Error ? e.message : t('waitlist.failed')); }
+                  } : undefined}
+                />
               )}
               <p className="mt-2 text-xs text-ink/50">{t('tb.striped', { hours: `${hourLabel(OPEN_HOUR)}–${hourLabel(CLOSE_HOUR)}` })}</p>
             </div>

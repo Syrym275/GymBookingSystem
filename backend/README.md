@@ -82,7 +82,6 @@ of [Node.js](https://nodejs.org/en/download), then reopen VS Code.
 In a new PowerShell terminal:
 
 ```powershell
-cd "C:\Users\Alkhaidar\Desktop\BIS\GymBookingSystem\frontend"
 node --version
 npm.cmd --version
 npm.cmd install

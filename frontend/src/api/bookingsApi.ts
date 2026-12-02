@@ -25,6 +25,30 @@ export interface NewBookingInput {
   end_time: string;
 }
 
+export interface WaitlistItem {
+  waitlist_id: number;
+  booking_type: BookingType;
+  trainer_id: number | null;
+  hall_id: number | null;
+  start_time: string;
+  end_time: string;
+  status: 'waiting' | 'notified';
+  created_at: string;
+  notified_at: string | null;
+}
+
+export async function listWaitlist(): Promise<WaitlistItem[]> {
+  return api<WaitlistItem[]>('/waitlist', 'Could not load waitlist.');
+}
+
+export async function joinWaitlist(input: Omit<WaitlistItem, 'waitlist_id' | 'status' | 'created_at' | 'notified_at'>): Promise<WaitlistItem> {
+  return api<WaitlistItem>('/waitlist', 'Could not join waitlist.', { method: 'POST', body: input });
+}
+
+export async function leaveWaitlist(id: number): Promise<void> {
+  await api<void>(`/waitlist/${id}`, 'Could not leave waitlist.', { method: 'DELETE' });
+}
+
 export interface BackendBooking extends Booking {
   payment_expires_at: string | null;
   member_name?: string | null;

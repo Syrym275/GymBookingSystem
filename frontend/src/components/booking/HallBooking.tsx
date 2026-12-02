@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Building2, Users } from 'lucide-react';
-import { createBooking, getTakenHours } from '../../api/bookingsApi';
+import { createBooking, getTakenHours, joinWaitlist } from '../../api/bookingsApi';
 import type { Suggestion } from '../../api/ApiError';
 import { listHalls } from '../../api/hallsApi';
 import { CLOSE_HOUR, OPEN_HOUR, TODAY, TODAY_DATE } from '../../config';
@@ -11,12 +11,14 @@ import { SlotPicker } from '../SlotPicker';
 import { EmptyState, ErrorNote, Loading } from '../ui';
 import { BookingError } from './BookingError';
 import { useT } from '../../i18n';
+import { useToast } from '../Toast';
 
 const HOURS = Array.from({ length: CLOSE_HOUR - OPEN_HOUR }, (_, i) => OPEN_HOUR + i);
 
 /** Rent a hall for any whole-hour interval. Used by members (self) and reception (memberId given). */
 export function HallBooking({ memberId, onBooked }: { memberId?: number; onBooked: (b: BookingView) => void }) {
   const { t, tp } = useT();
+  const toast = useToast();
   const halls = useAsync(() => listHalls(), []);
   const [hallId, setHallId] = useState<number | null>(null);
   const [date, setDate] = useState(TODAY_DATE);
@@ -26,6 +28,15 @@ export function HallBooking({ memberId, onBooked }: { memberId?: number; onBooke
   const [busy, setBusy] = useState(false);
 
   const taken = useAsync(() => (hallId ? getTakenHours('hall', hallId, date) : Promise.resolve([])), [hallId, date]);
+  useEffect(() => {
+    const refresh = () => taken.reload();
+    window.addEventListener('focus', refresh);
+    const timer = window.setInterval(refresh, 30000);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      window.clearInterval(timer);
+    };
+  }, [taken.reload]);
   const hall = halls.data?.find((h) => h.hall_id === hallId);
 
   const hoursCount = end - start;
@@ -168,6 +179,12 @@ export function HallBooking({ memberId, onBooked }: { memberId?: number; onBooke
               </div>
             </div>
             {clash && <ErrorNote message={t('hb.clash')} />}
+            {clash && !memberId && <button className="btn-secondary" onClick={async () => {
+              try {
+                await joinWaitlist({ booking_type: 'hall_rental', trainer_id: null, hall_id: hall.hall_id, start_time: mk(date, start), end_time: mk(date, end) });
+                toast.success(t('waitlist.joined'));
+              } catch (e) { toast.error(e instanceof Error ? e.message : t('waitlist.failed')); }
+            }}>{t('waitlist.join')}</button>}
             {past && <ErrorNote message={t('hb.past')} />}
             <BookingError error={error} onPick={pick} />
             <div className="rounded-xl bg-cream p-4 text-sm">
