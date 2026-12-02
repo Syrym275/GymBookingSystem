@@ -7,6 +7,7 @@ export const OPEN_HOUR = 7; // 07:00
 export const CLOSE_HOUR = 22; // 22:00
 export const MAX_PENDING = 2; // unpaid bookings per member
 export const HOLD_MINUTES = 15; // payment hold
+export const CANCEL_BEFORE_HOURS = 2; // members cannot cancel a booking that starts sooner (same limit as the backend)
 export const DEMO_PASSWORD = 'demo123';
 
 // Member pages, sign-up and sign-in are available.

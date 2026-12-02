@@ -27,6 +27,8 @@ export async function submitDemoTrainerApplication(input: {
     specialization: input.specialization.trim(),
     session_price_kzt: input.session_price_kzt,
     created_at: TODAY,
+    review_status: 'waiting_email',
+    review_reasons: ['email_unverified'],
   });
   saveDb();
 }

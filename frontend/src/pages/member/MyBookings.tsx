@@ -9,11 +9,12 @@ import { GroupDialog } from '../../components/GroupDialog';
 import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { EmptyState, ErrorNote, Loading, PageHeader } from '../../components/ui';
-import { TODAY } from '../../config';
+import { CANCEL_BEFORE_HOURS, TODAY } from '../../config';
 import { useAsync } from '../../hooks/useAsync';
 import type { BookingStatus, BookingView } from '../../types';
-import { ALL_STATUSES, STATUS_LABEL, bkNumber, fmtRange, kzt } from '../../utils/format';
+import { ALL_STATUSES, STATUS_LABEL, bkNumber, canCancelNow, fmtRange, kzt } from '../../utils/format';
 import { useT, type Key } from '../../i18n';
+import { msg } from '../../i18n/messages';
 
 export default function MyBookings() {
   const { t } = useT();
@@ -39,7 +40,7 @@ export default function MyBookings() {
 
   return (
     <div>
-      <PageHeader title={t('nav.myBookings')} />
+      <PageHeader title={t('nav.myBookings')} subtitle={t('mybook.rule', { hours: CANCEL_BEFORE_HOURS })} />
       <section className="mb-6 card-flat" aria-labelledby="waitlist-heading">
         <h2 id="waitlist-heading" className="font-display text-lg font-bold">{t('waitlist.title')}</h2>
         <p className="mb-3 text-sm text-ink/60">{t('waitlist.subtitle')}</p>
@@ -105,6 +106,9 @@ export default function MyBookings() {
                   <span className="ml-2 text-xs font-normal text-ink/50">{bookingTypeLabel(b.booking_type)}</span>
                 </p>
                 <p className="text-sm text-ink/60">{fmtRange(b.start_time, b.end_time)}</p>
+                {canCancel(b) && !canCancelNow(b.start_time) && (
+                  <p className="mt-0.5 text-xs text-ink/50">{t('mybook.tooLate', { hours: CANCEL_BEFORE_HOURS })}</p>
+                )}
               </button>
               <span className="text-sm font-bold">{kzt(b.price_kzt)}</span>
               <StatusBadge status={b.status} />
@@ -133,7 +137,14 @@ export default function MyBookings() {
                           <MenuItem icon={<Users size={15} />} label={t('group.manage')} onClick={() => { setMenuFor(null); setGroup(b); }} />
                         )}
                         {canCancel(b) && (
-                          <MenuItem danger icon={<X size={15} />} label={t('mybook.cancel')} onClick={() => { setMenuFor(null); setToCancel(b); }} />
+                          <MenuItem
+                            danger
+                            icon={<X size={15} />}
+                            label={t('mybook.cancel')}
+                            disabled={!canCancelNow(b.start_time)}
+                            title={canCancelNow(b.start_time) ? undefined : t('mybook.tooLate', { hours: CANCEL_BEFORE_HOURS })}
+                            onClick={() => { setMenuFor(null); setToCancel(b); }}
+                          />
                         )}
                       </div>
                     </>
@@ -165,7 +176,7 @@ export default function MyBookings() {
             toast.success(t('mybook.cancelled', { id: bkNumber(toCancel.booking_id) }));
             reload();
           } catch (e) {
-            toast.error(e instanceof Error ? e.message : t('mybook.cancelFailed'));
+            toast.error(e instanceof Error ? msg(e.message) : t('mybook.cancelFailed'));
           }
           setToCancel(null);
         }}
@@ -174,12 +185,14 @@ export default function MyBookings() {
   );
 }
 
-function MenuItem({ icon, label, onClick, danger }: { icon: ReactNode; label: string; onClick: () => void; danger?: boolean }) {
+function MenuItem({ icon, label, onClick, danger, disabled, title }: { icon: ReactNode; label: string; onClick: () => void; danger?: boolean; disabled?: boolean; title?: string }) {
   return (
     <button
       role="menuitem"
       onClick={onClick}
-      className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-sun-soft ${danger ? 'text-rose-700' : ''}`}
+      disabled={disabled}
+      title={title}
+      className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${disabled ? 'cursor-not-allowed opacity-40' : 'hover:bg-sun-soft'} ${danger ? 'text-rose-700' : ''}`}
     >
       {icon}
       {label}
