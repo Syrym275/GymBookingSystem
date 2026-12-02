@@ -32,6 +32,7 @@ MIGRATIONS = [
     "login_ip_lockout",
     "combined_booking",
     "group_sessions",
+    "booking_waitlist",
 ]
 
 ROLES_SECTION = "-- 8. ACCESS CONTROL"

@@ -959,6 +959,18 @@ export const en = {
   "group.empty": "Nobody invited yet.",
   "group.waiting": "Group invitations waiting for you: {n}",
   "group.see": "See invitations",
+  "waitlist.title": "My waitlist",
+  "waitlist.subtitle": "We’ll email you when a requested time becomes available. Availability can change, so book promptly.",
+  "waitlist.empty": "You have no waitlist requests.",
+  "waitlist.join": "Join waitlist",
+  "waitlist.joinSlot": "Join the waitlist for this time",
+  "waitlist.tapBooked": "Choose a booked time to join its waitlist.",
+  "waitlist.joined": "You joined the waitlist. We’ll email you if it becomes available.",
+  "waitlist.failed": "Could not update the waitlist.",
+  "waitlist.waiting": "Waiting",
+  "waitlist.notified": "Availability email sent",
+  "waitlist.remove": "Remove",
+  "waitlist.removed": "Waitlist request removed.",
 } as const;
 
 export type Key = keyof typeof en;

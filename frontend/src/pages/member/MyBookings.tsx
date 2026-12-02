@@ -2,7 +2,7 @@ import { bookingTypeLabel, bookingWhat } from '../../utils/bookingKind';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Info, MoreHorizontal, Users, X } from 'lucide-react';
-import { cancelBooking, listBookings } from '../../api/bookingsApi';
+import { cancelBooking, leaveWaitlist, listBookings, listWaitlist } from '../../api/bookingsApi';
 import { BookingSlip } from '../../components/BookingSlip';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { GroupDialog } from '../../components/GroupDialog';
@@ -19,6 +19,7 @@ export default function MyBookings() {
   const { t } = useT();
   const toast = useToast();
   const { data, error, reload } = useAsync(() => listBookings(), []);
+  const waiting = useAsync(() => listWaitlist(), []);
   const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
   const [status, setStatus] = useState<BookingStatus | ''>('');
   const [slip, setSlip] = useState<BookingView | null>(null);
@@ -39,6 +40,24 @@ export default function MyBookings() {
   return (
     <div>
       <PageHeader title={t('nav.myBookings')} />
+      <section className="mb-6 card-flat" aria-labelledby="waitlist-heading">
+        <h2 id="waitlist-heading" className="font-display text-lg font-bold">{t('waitlist.title')}</h2>
+        <p className="mb-3 text-sm text-ink/60">{t('waitlist.subtitle')}</p>
+        {waiting.error ? <ErrorNote message={waiting.error} /> : waiting.loading && !waiting.data ? <Loading /> :
+          !waiting.data?.length ? <p className="text-sm text-ink/50">{t('waitlist.empty')}</p> :
+            <div className="space-y-2">{waiting.data.map((item) => (
+              <div key={item.waitlist_id} className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-white p-3 text-sm">
+                <span className="min-w-0 flex-1">{t(`type.${item.booking_type}` as Key)} · {fmtRange(item.start_time, item.end_time)}</span>
+                <span className="font-semibold">{t(item.status === 'notified' ? 'waitlist.notified' : 'waitlist.waiting')}</span>
+                <button className="btn-ghost btn-sm" onClick={async () => {
+                  try { await leaveWaitlist(item.waitlist_id); waiting.reload(); toast.success(t('waitlist.removed')); }
+                  catch (e) { toast.error(e instanceof Error ? e.message : t('waitlist.failed')); }
+                }}>{t('waitlist.remove')}</button>
+              </div>
+            ))}
+            </div>
+        }
+      </section>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-xl border border-line bg-white p-1">
           {(['upcoming', 'past'] as const).map((tb) => (

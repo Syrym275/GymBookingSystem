@@ -11,6 +11,7 @@ from .models import BookingCreateRequest, BookingResponse, CurrentUserResponse
 from .security import current_user, ensure_booking_access
 from .trainer_notifications import load_session_notice, send_trainer_cancellation_email
 from .verification import ensure_email_verified
+from .waitlist import notify_available_waitlist, send_availability_email
 
 
 router = APIRouter(prefix="/bookings", tags=["Bookings"])
@@ -476,6 +477,7 @@ def cancel_booking(
                     )
 
                 trainer_notice = None
+                waitlist_notices = []
                 if existing["status"] == "confirmed":
                     cursor.execute(
                         """
@@ -488,10 +490,13 @@ def cancel_booking(
                     )
                     if row["booking_type"] in {"training", "combined"}:
                         trainer_notice = load_session_notice(cursor, booking_id)
+                waitlist_notices = notify_available_waitlist(cursor, row)
 
         # Queued only after the transaction committed; sent after the response.
         if trainer_notice is not None:
             background.add_task(send_trainer_cancellation_email, trainer_notice)
+        for notice in waitlist_notices:
+            background.add_task(send_availability_email, notice)
 
         return BookingResponse(**row)
 
