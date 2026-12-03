@@ -171,6 +171,17 @@ const MESSAGES: Record<string, { ru: string; kz: string }> = {
   "The new password must be different from the current one.": { ru: "Новый пароль должен отличаться от текущего.", kz: "Жаңа құпиясөз қазіргісінен өзгеше болуы керек." },
   "Could not change the password.": { ru: "Не удалось сменить пароль.", kz: "Құпиясөзді өзгерту мүмкін болмады." },
   "Application not found.": { ru: "Заявка не найдена.", kz: "Өтінім табылмады." },
+  // Membership freeze (backend app/freezes.py)
+  "A freeze cannot start in the past.": { ru: "Заморозка не может начинаться в прошлом.", kz: "Тоқтату өткен күннен басталмайды." },
+  "Your membership has ended. Renew it before freezing.": { ru: "Срок абонемента истёк. Продлите его, чтобы заморозить.", kz: "Абонемент мерзімі аяқталды. Тоқтату үшін оны ұзартыңыз." },
+  "You already have a freeze. End or cancel it before planning another one.": { ru: "У вас уже есть заморозка. Завершите или отмените её, чтобы запланировать новую.", kz: "Сізде тоқтату бар. Жаңасын жоспарлау үшін оны аяқтаңыз немесе болдырмаңыз." },
+  "This freeze has already ended.": { ru: "Эта заморозка уже закончилась.", kz: "Бұл тоқтату аяқталып қойған." },
+  "Freeze not found.": { ru: "Заморозка не найдена.", kz: "Тоқтату табылмады." },
+  "Membership freeze is temporarily unavailable.": { ru: "Заморозка абонемента временно недоступна.", kz: "Абонементті тоқтату уақытша қолжетімсіз." },
+  "Your membership is frozen on this date. End the freeze early or choose another date.": { ru: "На эту дату абонемент заморожен. Завершите заморозку раньше или выберите другую дату.", kz: "Бұл күні абонемент тоқтатылған. Тоқтатуды ертерек аяқтаңыз немесе басқа күн таңдаңыз." },
+  "Could not load the membership freeze.": { ru: "Не удалось загрузить заморозку абонемента.", kz: "Абонементті тоқтату деректерін жүктеу мүмкін болмады." },
+  "Could not freeze the membership.": { ru: "Не удалось заморозить абонемент.", kz: "Абонементті тоқтату мүмкін болмады." },
+  "Could not end the freeze.": { ru: "Не удалось завершить заморозку.", kz: "Тоқтатуды аяқтау мүмкін болмады." },
 };
 
 function ruMinutes(n: number): string {
@@ -188,6 +199,32 @@ const PATTERNS: { pattern: RegExp; ru: (m: RegExpMatchArray) => string; kz: (m: 
     pattern: /^Too many failed sign-in attempts\. Try again in (\d+) minutes?\.$/,
     ru: (m) => `Слишком много неудачных попыток входа. Попробуйте снова через ${ruMinutes(Number(m[1]))}.`,
     kz: (m) => `Кіру әрекеттері тым көп сәтсіз болды. ${m[1]} минуттан кейін қайталап көріңіз.`,
+  },
+  {
+    pattern: /^Too many failed sign-in attempts from your network\. Try again in (\d+) minutes?\.$/,
+    ru: (m) => `Слишком много неудачных попыток входа из вашей сети. Попробуйте снова через ${ruMinutes(Number(m[1]))}.`,
+    kz: (m) => `Сіздің желіңізден кіру әрекеттері тым көп сәтсіз болды. ${m[1]} минуттан кейін қайталап көріңіз.`,
+  },
+  // Membership freeze (backend app/freezes.py)
+  {
+    pattern: /^You have sessions booked during these dates: (.+)\. Cancel them or choose other dates\.$/,
+    ru: (m) => `В эти дни у вас есть забронированные занятия: ${m[1]}. Отмените их или выберите другие даты.`,
+    kz: (m) => `Бұл күндері брондалған сабақтарыңыз бар: ${m[1]}. Оларды болдырмаңыз немесе басқа күндерді таңдаңыз.`,
+  },
+  {
+    pattern: /^You have used all (\d+) freezes for this membership period\.$/,
+    ru: (m) => `Все заморозки за этот период абонемента использованы (${m[1]}).`,
+    kz: (m) => `Осы абонемент кезеңіндегі барлық тоқтатулар пайдаланылды (${m[1]}).`,
+  },
+  {
+    pattern: /^A freeze must start on or before your membership end date \((\d{4}-\d{2}-\d{2})\)\.$/,
+    ru: (m) => `Заморозка должна начаться не позже даты окончания абонемента (${m[1]}).`,
+    kz: (m) => `Тоқтату абонементтің аяқталу күнінен (${m[1]}) кешіктірмей басталуы керек.`,
+  },
+  {
+    pattern: /^A freeze can start at most (\d+) days from today\.$/,
+    ru: (m) => `Заморозка может начаться не позже чем через ${m[1]} дней от сегодняшнего дня.`,
+    kz: (m) => `Тоқтату бүгіннен бастап ${m[1]} күннен кешіктірмей басталуы керек.`,
   },
 ];
 

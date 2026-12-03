@@ -321,13 +321,31 @@ def accept_invitation(booking_id: int, user: CurrentUserResponse = Depends(curre
                 # Same row lock as the booking trigger, so this member cannot book
                 # something overlapping while this check runs.
                 cursor.execute(
-                    "SELECT membership_expires_on FROM members WHERE member_id = %s FOR UPDATE",
-                    (me,),
+                    """
+                    SELECT
+                        m.membership_expires_on,
+                        EXISTS (
+                            SELECT 1 FROM membership_freezes f
+                            WHERE f.member_id = m.member_id
+                              AND f.status = 'active'
+                              AND %s < (f.ends_on + 1)::timestamp
+                              AND %s > f.starts_on::timestamp
+                        ) AS frozen
+                    FROM members m
+                    WHERE m.member_id = %s
+                    FOR UPDATE OF m
+                    """,
+                    (booking["start_time"], booking["end_time"], me),
                 )
                 member = cursor.fetchone()
                 expires_on = member["membership_expires_on"] if member else None
                 if expires_on is None or booking["start_time"].date() > expires_on:
                     raise HTTPException(status_code=409, detail="Your membership is not valid for this date.")
+                if member.get("frozen"):
+                    raise HTTPException(
+                        status_code=409,
+                        detail="Your membership is frozen on this date. End the freeze early or choose another date.",
+                    )
 
                 cursor.execute(
                     """

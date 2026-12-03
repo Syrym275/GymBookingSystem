@@ -9,6 +9,7 @@ from pydantic import ValidationError
 from .admin import router as admin_router
 from .auth import router as auth_router
 from .bookings import router as bookings_router
+from .freezes import router as freezes_router
 from .groups import router as groups_router
 from .members import router as members_router
 from .password_reset import router as password_reset_router
@@ -37,6 +38,8 @@ FIELD_LABELS = {
     "membership_plan": "Membership plan",
     "specialization": "Specialization",
     "session_price_kzt": "Session price",
+    "starts_on": "Start date",
+    "days": "Freeze length",
 }
 
 
@@ -63,6 +66,7 @@ app.include_router(trainer_status_router)
 app.include_router(verification_router)
 app.include_router(password_reset_router)
 app.include_router(waitlist_router)
+app.include_router(freezes_router)
 
 # For the React dev server. This is browser configuration, not authentication.
 app.add_middleware(

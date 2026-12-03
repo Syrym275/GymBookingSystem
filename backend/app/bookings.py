@@ -134,6 +134,12 @@ def database_error(error: psycopg.Error) -> HTTPException:
             detail="You joined a group session during this time. Choose a different time.",
         )
 
+    if error.sqlstate == "GB004":
+        return HTTPException(
+            status_code=409,
+            detail="Your membership is frozen on this date. End the freeze early or choose another date.",
+        )
+
     if error.sqlstate in {"23503", "23514"}:
         return HTTPException(status_code=422, detail="Invalid booking data.")
 

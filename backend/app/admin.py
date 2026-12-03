@@ -476,7 +476,10 @@ def update_member_plan(member_id: Id, input: MemberPatch, admin: Admin) -> Admin
 
 @router.post("/members/{member_id}/extend", response_model=AdminMemberResponse)
 def extend_membership(member_id: Id, input: MembershipExtendRequest, admin: Admin) -> AdminMemberResponse:
-    """Adds N months from the later of today and the current end date."""
+    """Adds N months from the later of today and the current end date.
+
+    A renewal starts a new paid period, so the membership freeze allowance starts over (app/freezes.py).
+    """
     try:
         with connect(row_factory=dict_row) as connection:
             with connection.cursor() as cursor:
@@ -484,7 +487,8 @@ def extend_membership(member_id: Id, input: MembershipExtendRequest, admin: Admi
                     """
                     UPDATE members
                     SET membership_expires_on =
-                        (GREATEST(membership_expires_on, CURRENT_DATE) + make_interval(months => %s))::date
+                        (GREATEST(membership_expires_on, CURRENT_DATE) + make_interval(months => %s))::date,
+                        freeze_allowance_since = CURRENT_TIMESTAMP
                     WHERE member_id = %s
                     RETURNING full_name, membership_expires_on
                     """,

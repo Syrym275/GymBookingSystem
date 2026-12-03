@@ -33,6 +33,7 @@ MIGRATIONS = [
     "combined_booking",
     "group_sessions",
     "booking_waitlist",
+    "membership_freeze",
 ]
 
 ROLES_SECTION = "-- 8. ACCESS CONTROL"

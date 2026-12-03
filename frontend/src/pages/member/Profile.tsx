@@ -1,5 +1,6 @@
 import { getMyProfile } from '../../api/membersApi';
 import { ChangePasswordCard } from '../../components/ChangePasswordCard';
+import { FreezeCard } from '../../components/FreezeCard';
 import { QrCode } from '../../components/QrCode';
 import { ErrorNote, Loading, PageHeader } from '../../components/ui';
 import { useAsync } from '../../hooks/useAsync';
@@ -8,7 +9,7 @@ import { useT } from '../../i18n';
 
 export default function Profile() {
   const { t } = useT();
-  const { data, error } = useAsync(getMyProfile, []);
+  const { data, error, reload } = useAsync(getMyProfile, []);
   if (error) return <ErrorNote message={error} />;
   if (!data) return <Loading />;
   const ms = membershipState(data.membership_expires_on);
@@ -59,6 +60,9 @@ export default function Profile() {
           <p className="mt-3 font-mono text-xs font-bold">{data.qr_code_token}</p>
           <p className="mt-1 text-xs text-ink/60">{t('profile.qrNote')}</p>
         </div>
+      </div>
+      <div className="mt-6">
+        <FreezeCard memberId={data.member_id} onChange={reload} />
       </div>
       <div className="mt-6">
         <ChangePasswordCard />
