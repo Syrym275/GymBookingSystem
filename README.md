@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| Lecture day and time | _(to be filled in)_ |
+| Lecture day and time | Friday 9:00–12:00 |
 | Group number and name | _(to be filled in)_ |
-| Team number | _(to be filled in)_ |
+| Team number | 8 |
 | Project name | Gym Booking System (PulseGym) |
 
 ## Team
@@ -13,9 +13,9 @@
 | --- | --- | --- |
 | 24B031832 | Syrym275 | First React/TypeScript front end for all four roles; trainer area; admin area and the trainer-application queue; hall + trainer booking; 2-hour cancellation rule; merging branches; README, docs, diagrams and demo seed for the end-term. |
 | 24B031751 | beq-sus | Email verification and email-domain check; trainer registration; password reset; Azure PostgreSQL setup; single admin account, trainer approval and audit log; group sessions; trainer emails; faster pages on Azure. |
-| 24B031840 | nursultanO6 | PostgreSQL login and registration; payment timer and slot hold; receptionist booking integration; trainer booking and attendance flow; cancelling paid bookings; automated trainer screening; waitlist notifications. |
-| 24B031959 | Batyrzhan-Orunbay | Landing page and FAQ; RU/KZ/EN language switch and trainer portraits; backend tests. |
-| 24B031836 | keneskhqn | Backend scaffold; bookings and payment on PostgreSQL; secure sessions; trainer availability; password-change security; sign-in limit per IP address; membership freeze. |
+| 24B031840 | nursultanO6 | PostgreSQL login and registration; payment timer and slot hold; receptionist booking integration; trainer double-booking fix (exclusion constraint) and attendance rules; cancelling paid bookings; automated trainer screening; waitlist notifications. |
+| 24B031959 | Batyrzhan-Orunbay | Landing page (contacts, trainer cards, map) and FAQ; RU/KZ/EN language switch and trainer portraits; 20 backend tests (10 basic, 10 admin) and a fix for names made of spaces; macOS start script. |
+| 24B031836 | keneskhqn | Backend scaffold (FastAPI, SQL schema, first tests); bookings, payments and trainers on PostgreSQL; secure sessions and role access checks; password change and strong-password rules; sign-in lockout per email and per IP address; membership freeze. |
 
 ## What the system does
 

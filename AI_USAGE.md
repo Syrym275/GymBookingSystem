@@ -6,8 +6,11 @@ what the AI did.
 
 **Rules for the whole team**
 
-* No passwords, database connection strings or API keys were given to an AI tool. AI work on the code used a local
-  test database with fictional data.
+* No real password, database connection string or API key is committed to this repository: `.env` files are ignored
+  by Git and only `.env.example` files with placeholders are committed.
+* Member 24B031832 gave no password, connection string or key to an AI tool; the AI work on the code used a local
+  test database with fictional data. Every other member should add one sentence to their own section saying what
+  data their AI tool could see.
 * Each member is responsible for every line they commit, whether or not an AI helped write it.
 * Every member commits from their own GitHub account.
 * Each member writes (and can explain) their own section below.
@@ -38,18 +41,50 @@ made with an AI co-author line; later commits have none.
 
 ## 24B031836 (GitHub: keneskhqn)
 
-*To be completed by this member before submission.* What the history shows: commit `5bd7dc0` ("Add secure sessions and
-trainer availability", 15 Nov) lists GitHub Copilot as a co-author. Please write which AI tools you used, for what,
-and what you checked or changed.
+**Tools:** GitHub Copilot (code suggestions in the editor) and Claude Code (Anthropic). *Written from this member's
+individual end-term report; the member should check and edit it.*
+
+| Used for | What I checked or changed |
+| --- | --- |
+| Secure sessions and trainer availability (15 Nov): Copilot suggested code while I wrote it. Commit `5bd7dc0` lists GitHub Copilot as a co-author. | I read and understood every SQL query before keeping it, and checked the code with tests (`test_api.py`, `test_trainer_availability.py`). |
+| Reviewing the project and planning the tasks for the next week with Claude Code. It pointed out that my email-only sign-in lockout lets anyone lock another person's account and has no limit per IP address. | I chose what to build, decided the limits (20 attempts per IP address, a freeze of 7 to 21 days, freezes per plan), wrote the code and the tests. |
+| A list of edge cases for the sign-in lockout and the membership freeze tests (Claude Code). | I kept only the cases that match our rules and wrote the tests against our real SQL and error messages (`test_login_lockout.py`, `test_login_ip_lockout.py`, `test_membership_freeze.py`). |
 
 ## 24B031751 (GitHub: beq-sus)
 
-*To be completed by this member before submission.*
+**Tool:** Claude Code (Anthropic). *Written from this member's individual end-term report; the member should check and
+edit it.*
+
+| Used for | What I checked or changed |
+| --- | --- |
+| Email verification and password reset: code for one-time tokens, the emails and the new pages. | Checked that only a hash of the token is stored, that links expire and work once; wrote `test_password_reset.py`. |
+| Admin area and audit log: backend endpoints and the changes that connect the admin pages to real data. | Opened every admin page with real data, created the admin with `create_admin.py`, wrote `test_admin.py`. |
+| Slow pages after moving to Azure: possible causes and a first version of the connection pool. | Confirmed the cause myself, fixed the tests that broke, set the pool size through `.env`. |
+| Group sessions: a plan, the SQL migration, the endpoints, the dialog and the translations. | Ran the migration on a temporary local database first, added the row lock, fixed a failing access-control test. |
+| My bookings page: the idea of moving the row buttons into one menu. | Kept Pay as its own button, renamed "Slip" to "Info" in all three languages. |
 
 ## 24B031840 (GitHub: nursultanO6)
 
-*To be completed by this member before submission.*
+**Tool:** Codex (OpenAI). *Written from this member's individual end-term report; the member should check and edit it.*
+
+| Used for | What I checked or changed |
+| --- | --- |
+| Automatic screening of trainer applications: Codex helped write the rules in `trainer_screening.py` (e-mail verified, name and specialization length, price within a limit) and connect them to the admin applications list in `admin.py`. | Checked that an application that fails a rule stays in the admin queue for a human decision. The price limits are set in `.env`. |
+| The booking waitlist: Codex helped write the `booking_waitlist` table, `notify_available_waitlist` and the notification e-mail in `waitlist.py`. | Wrote 5 automated tests (`test_waitlist.py`) and tested it by hand with two member accounts: the second member joined the waitlist, the first cancelled, the second was notified and could book the slot. |
+| A review of `expire_pending_bookings()` in `booking_hold.sql`. | I did not apply the suggestions, because the function already worked in my manual tests. |
 
 ## 24B031959 (GitHub: Batyrzhan-Orunbay)
 
-*To be completed by this member before submission.*
+**Tools:** Claude (chat) and Claude Code (in VS Code). *Written from this member's individual end-term report; the
+member should check and edit it.*
+
+| Used for | What I checked or changed |
+| --- | --- |
+| Landing page (contacts, trainer cards, map) and the FAQ section: ideas, a first version of the code, an FAQ drafted from the real rules of the site. | Decided what to add, checked the answers and the three languages in the browser, asked for the map background to follow the dark and light theme. |
+| The RU / KZ / EN language switch and the drawn trainer portraits: ways to build a multi-language site, a first version of the i18n module and the dictionaries. | The idea was mine. I chose to translate the whole site and to draw portraits (we have no rights to real photos), tested every page in three languages, and merged my version with my teammates' new pages. |
+| 10 basic backend tests and 10 admin tests: Claude helped to find risky places and drafted the tests; Claude Code read the real admin code. | Chose what to test, ran the tests. Test 6 failed (500 instead of 422 for a hall name made only of spaces); I checked that the bug was in the code, not in the test, and fixed it with the `required()` helper in `admin.py`. |
+| Running the backend and PostgreSQL on a MacBook; Git explanations. | Installed everything, set `DATABASE_URL`, tested register, verify e-mail, book, pay and cancel myself. All commits and pushes are mine. |
+| Front-end tests (20 Vitest tests) and their report. | They ran only on my computer and are **not** in the repository. |
+
+**Problem found and fixed:** the first run of the Vitest tests failed because of a localStorage problem on Node 25; I sent
+the error back and fixed the test setup myself.
