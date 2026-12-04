@@ -161,8 +161,11 @@ class CancellingEmailsTheTrainer(unittest.TestCase):
 
     def test_admin_cancelling_a_paid_session_emails_the_trainer(self):
         self.sign_in("admin")
+        # NOTICE_ROW is the trainer email lookup; the next row is the cancelled booking re-read for the waitlist.
+        released = dict(booking_id=41, booking_type="training", trainer_id=3, hall_id=None,
+                        start_time=NOTICE_ROW["start_time"], end_time=NOTICE_ROW["end_time"])
         self.admin_cursor.fetchone.side_effect = [
-            {"status": "confirmed", "started": False}, NOTICE_ROW, self.admin_row("cancelled"),
+            {"status": "confirmed", "started": False}, NOTICE_ROW, released, self.admin_row("cancelled"),
         ]
         response = self.client.post("/admin/bookings/41/status", json={"status": "cancelled"})
         self.assertEqual(response.status_code, 200, response.text)
