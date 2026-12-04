@@ -89,6 +89,8 @@ Screenshots are in [`docs/screenshots/`](docs/screenshots).
 
 ## Project layout
 
+There is no folder named `src/`. The source code is in two folders: [`frontend/`](frontend) (the web app) and [`backend/`](backend) (the API, the database scripts and the tests).
+
 | Folder or file | What it is |
 | --- | --- |
 | `frontend/` | The web app (React, TypeScript, Vite). This is the front-end part of the source code. |
