@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="896" viewBox="0 0 1130 896" font-family="Arial, Helvetica, sans-serif">
+<rect width="1130" height="896" fill="#ffffff"/>
+<text x="30" y="34" font-size="20" font-weight="bold" fill="#1F3864">ER diagram: core tables of the Gym Booking System (9 of 15)</text>
+<text x="30" y="54" font-size="12" fill="#555">PK = primary key, FK = foreign key, UK = unique. Lines: bar = one, crow's foot = many, circle = optional.</text>
+<polyline points="500.0,232.0 500.0,320.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="507.0" y1="241.0" x2="493.0" y2="241.0" stroke="#444" stroke-width="1.6"/>
+<line x1="500.0" y1="306.0" x2="493.0" y2="320.0" stroke="#444" stroke-width="1.6"/><line x1="500.0" y1="306.0" x2="500.0" y2="320.0" stroke="#444" stroke-width="1.6"/><line x1="500.0" y1="306.0" x2="507.0" y2="320.0" stroke="#444" stroke-width="1.6"/>
+<text x="500.0" y="272.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">member_id</text>
+<polyline points="310.0,360.0 330.0,360.0 330.0,405.0 410.0,405.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="319.0" y1="353.0" x2="319.0" y2="367.0" stroke="#444" stroke-width="1.6"/>
+<line x1="396.0" y1="405.0" x2="410.0" y2="412.0" stroke="#444" stroke-width="1.6"/><line x1="396.0" y1="405.0" x2="410.0" y2="405.0" stroke="#444" stroke-width="1.6"/><line x1="396.0" y1="405.0" x2="410.0" y2="398.0" stroke="#444" stroke-width="1.6"/><circle cx="389.0" cy="405.0" r="4.5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="365" y="397.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">trainer_id</text>
+<polyline points="600.0,620.0 600.0,548.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="593.0" y1="611.0" x2="607.0" y2="611.0" stroke="#444" stroke-width="1.6"/>
+<line x1="600.0" y1="562.0" x2="607.0" y2="548.0" stroke="#444" stroke-width="1.6"/><line x1="600.0" y1="562.0" x2="600.0" y2="548.0" stroke="#444" stroke-width="1.6"/><line x1="600.0" y1="562.0" x2="593.0" y2="548.0" stroke="#444" stroke-width="1.6"/><circle cx="600.0" cy="569.0" r="4.5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="630" y="588" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">hall_id</text>
+<polyline points="690.0,500.0 930.0,500.0 930.0,620.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="699.0" y1="493.0" x2="699.0" y2="507.0" stroke="#444" stroke-width="1.6"/>
+<line x1="930.0" y1="606.0" x2="923.0" y2="620.0" stroke="#444" stroke-width="1.6"/><line x1="930.0" y1="606.0" x2="930.0" y2="620.0" stroke="#444" stroke-width="1.6"/><line x1="930.0" y1="606.0" x2="937.0" y2="620.0" stroke="#444" stroke-width="1.6"/>
+<text x="930.0" y="554.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">booking_id</text>
+<polyline points="690.0,388.0 790.0,360.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="696.8" y1="378.8" x2="700.6" y2="392.3" stroke="#444" stroke-width="1.6"/>
+<line x1="776.5" y1="363.8" x2="791.9" y2="366.7" stroke="#444" stroke-width="1.6"/><line x1="776.5" y1="363.8" x2="790.0" y2="360.0" stroke="#444" stroke-width="1.6"/><line x1="776.5" y1="363.8" x2="788.1" y2="353.3" stroke="#444" stroke-width="1.6"/>
+<text x="740.0" y="370.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">booking_id</text>
+<polyline points="650.0,232.0 650.0,262.0 850.0,262.0 850.0,320.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="657.0" y1="241.0" x2="643.0" y2="241.0" stroke="#444" stroke-width="1.6"/>
+<line x1="850.0" y1="306.0" x2="843.0" y2="320.0" stroke="#444" stroke-width="1.6"/><line x1="850.0" y1="306.0" x2="850.0" y2="320.0" stroke="#444" stroke-width="1.6"/><line x1="850.0" y1="306.0" x2="857.0" y2="320.0" stroke="#444" stroke-width="1.6"/>
+<text x="850.0" y="287.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">member_id</text>
+<polyline points="410.0,130.0 355.0,130.0 355.0,177.0 310.0,177.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="401.0" y1="137.0" x2="401.0" y2="123.0" stroke="#444" stroke-width="1.6"/>
+<line x1="319.0" y1="170.0" x2="319.0" y2="184.0" stroke="#444" stroke-width="1.6"/>
+<circle cx="327.0" cy="177.0" r="4.5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="382" y="122" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">member_id</text>
+<polyline points="120.0,320.0 120.0,232.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="113.0" y1="311.0" x2="127.0" y2="311.0" stroke="#444" stroke-width="1.6"/>
+<line x1="127.0" y1="241.0" x2="113.0" y2="241.0" stroke="#444" stroke-width="1.6"/>
+<circle cx="120.0" cy="249.0" r="4.5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="120.0" y="272.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">trainer_id</text>
+<polyline points="690.0,120.0 790.0,120.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="699.0" y1="113.0" x2="699.0" y2="127.0" stroke="#444" stroke-width="1.6"/>
+<line x1="776.0" y1="120.0" x2="790.0" y2="127.0" stroke="#444" stroke-width="1.6"/><line x1="776.0" y1="120.0" x2="790.0" y2="120.0" stroke="#444" stroke-width="1.6"/><line x1="776.0" y1="120.0" x2="790.0" y2="113.0" stroke="#444" stroke-width="1.6"/>
+<text x="740.0" y="116.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">member_id</text>
+<polyline points="410.0,200.0 396.0,200.0 396.0,683.0 310.0,683.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="401.0" y1="207.0" x2="401.0" y2="193.0" stroke="#444" stroke-width="1.6"/>
+<line x1="324.0" y1="683.0" x2="310.0" y2="676.0" stroke="#444" stroke-width="1.6"/><line x1="324.0" y1="683.0" x2="310.0" y2="683.0" stroke="#444" stroke-width="1.6"/><line x1="324.0" y1="683.0" x2="310.0" y2="690.0" stroke="#444" stroke-width="1.6"/>
+<text x="353.0" y="679.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">member_id</text>
+<polyline points="220.0,460.0 220.0,620.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="227.0" y1="469.0" x2="213.0" y2="469.0" stroke="#444" stroke-width="1.6"/>
+<line x1="220.0" y1="606.0" x2="213.0" y2="620.0" stroke="#444" stroke-width="1.6"/><line x1="220.0" y1="606.0" x2="220.0" y2="620.0" stroke="#444" stroke-width="1.6"/><line x1="220.0" y1="606.0" x2="227.0" y2="620.0" stroke="#444" stroke-width="1.6"/><circle cx="220.0" cy="599.0" r="4.5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="220.0" y="554.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">trainer_id</text>
+<polyline points="410.0,727.0 310.0,727.0" fill="none" stroke="#444" stroke-width="1.6"/>
+<line x1="401.0" y1="734.0" x2="401.0" y2="720.0" stroke="#444" stroke-width="1.6"/>
+<line x1="324.0" y1="727.0" x2="310.0" y2="720.0" stroke="#444" stroke-width="1.6"/><line x1="324.0" y1="727.0" x2="310.0" y2="727.0" stroke="#444" stroke-width="1.6"/><line x1="324.0" y1="727.0" x2="310.0" y2="734.0" stroke="#444" stroke-width="1.6"/><circle cx="331.0" cy="727.0" r="4.5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="360.0" y="723.0" font-size="11" fill="#1F3864" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">hall_id</text>
+<rect x="410" y="70" width="280" height="162" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="410" y="70" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="550.0" y="90" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">members</text>
+<rect x="411" y="100" width="278" height="22" fill="#E8EEF8"/>
+<text x="420" y="115" font-size="12.5" fill="#222"><tspan font-weight="bold">member_id</tspan></text>
+<text x="570" y="115" font-size="11.5" fill="#666">int</text>
+<text x="682" y="115" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<text x="420" y="137" font-size="12.5" fill="#222"><tspan font-weight="normal">full_name</tspan></text>
+<text x="570" y="137" font-size="11.5" fill="#666">varchar</text>
+<text x="420" y="159" font-size="12.5" fill="#222"><tspan font-weight="normal">email</tspan></text>
+<text x="570" y="159" font-size="11.5" fill="#666">varchar</text>
+<text x="682" y="159" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">UK</text>
+<text x="420" y="181" font-size="12.5" fill="#222"><tspan font-weight="normal">phone</tspan></text>
+<text x="570" y="181" font-size="11.5" fill="#666">varchar</text>
+<text x="682" y="181" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">UK</text>
+<text x="420" y="203" font-size="12.5" fill="#222"><tspan font-weight="normal">membership_plan</tspan></text>
+<text x="570" y="203" font-size="11.5" fill="#666">varchar</text>
+<text x="420" y="225" font-size="12.5" fill="#222"><tspan font-weight="normal">membership_expires_on</tspan></text>
+<text x="570" y="225" font-size="11.5" fill="#666">date</text>
+<rect x="30" y="70" width="280" height="162" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="30" y="70" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="170.0" y="90" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">users</text>
+<rect x="31" y="100" width="278" height="22" fill="#E8EEF8"/>
+<text x="40" y="115" font-size="12.5" fill="#222"><tspan font-weight="bold">user_id</tspan></text>
+<text x="190" y="115" font-size="11.5" fill="#666">int</text>
+<text x="302" y="115" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<text x="40" y="137" font-size="12.5" fill="#222"><tspan font-weight="normal">email</tspan></text>
+<text x="190" y="137" font-size="11.5" fill="#666">varchar</text>
+<text x="302" y="137" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">UK</text>
+<text x="40" y="159" font-size="12.5" fill="#222"><tspan font-weight="normal">role</tspan></text>
+<text x="190" y="159" font-size="11.5" fill="#666">varchar</text>
+<rect x="31" y="166" width="278" height="22" fill="#FFF6DC"/>
+<text x="40" y="181" font-size="12.5" fill="#222"><tspan font-weight="normal">member_id</tspan></text>
+<text x="190" y="181" font-size="11.5" fill="#666">int</text>
+<text x="302" y="181" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK, UK</text>
+<rect x="31" y="188" width="278" height="22" fill="#FFF6DC"/>
+<text x="40" y="203" font-size="12.5" fill="#222"><tspan font-weight="normal">trainer_id</tspan></text>
+<text x="190" y="203" font-size="11.5" fill="#666">int</text>
+<text x="302" y="203" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK, UK</text>
+<text x="40" y="225" font-size="12.5" fill="#222"><tspan font-weight="normal">is_active</tspan></text>
+<text x="190" y="225" font-size="11.5" fill="#666">bool</text>
+<rect x="790" y="70" width="280" height="74" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="790" y="70" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="930.0" y="90" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">membership_freezes</text>
+<rect x="791" y="100" width="278" height="22" fill="#E8EEF8"/>
+<text x="800" y="115" font-size="12.5" fill="#222"><tspan font-weight="bold">freeze_id</tspan></text>
+<text x="950" y="115" font-size="11.5" fill="#666">int</text>
+<text x="1062" y="115" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<rect x="791" y="122" width="278" height="22" fill="#FFF6DC"/>
+<text x="800" y="137" font-size="12.5" fill="#222"><tspan font-weight="normal">member_id</tspan></text>
+<text x="950" y="137" font-size="11.5" fill="#666">int</text>
+<text x="1062" y="137" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<rect x="30" y="320" width="280" height="140" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="30" y="320" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="170.0" y="340" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">trainers</text>
+<rect x="31" y="350" width="278" height="22" fill="#E8EEF8"/>
+<text x="40" y="365" font-size="12.5" fill="#222"><tspan font-weight="bold">trainer_id</tspan></text>
+<text x="190" y="365" font-size="11.5" fill="#666">int</text>
+<text x="302" y="365" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<text x="40" y="387" font-size="12.5" fill="#222"><tspan font-weight="normal">full_name</tspan></text>
+<text x="190" y="387" font-size="11.5" fill="#666">varchar</text>
+<text x="40" y="409" font-size="12.5" fill="#222"><tspan font-weight="normal">specialization</tspan></text>
+<text x="190" y="409" font-size="11.5" fill="#666">varchar</text>
+<text x="40" y="431" font-size="12.5" fill="#222"><tspan font-weight="normal">session_price_kzt</tspan></text>
+<text x="190" y="431" font-size="11.5" fill="#666">numeric</text>
+<text x="40" y="453" font-size="12.5" fill="#222"><tspan font-weight="normal">is_active</tspan></text>
+<text x="190" y="453" font-size="11.5" fill="#666">bool</text>
+<rect x="410" y="320" width="280" height="228" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="410" y="320" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="550.0" y="340" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">bookings</text>
+<rect x="411" y="350" width="278" height="22" fill="#E8EEF8"/>
+<text x="420" y="365" font-size="12.5" fill="#222"><tspan font-weight="bold">booking_id</tspan></text>
+<text x="570" y="365" font-size="11.5" fill="#666">int</text>
+<text x="682" y="365" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<rect x="411" y="372" width="278" height="22" fill="#FFF6DC"/>
+<text x="420" y="387" font-size="12.5" fill="#222"><tspan font-weight="normal">member_id</tspan></text>
+<text x="570" y="387" font-size="11.5" fill="#666">int</text>
+<text x="682" y="387" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<rect x="411" y="394" width="278" height="22" fill="#FFF6DC"/>
+<text x="420" y="409" font-size="12.5" fill="#222"><tspan font-weight="normal">trainer_id</tspan></text>
+<text x="570" y="409" font-size="11.5" fill="#666">int</text>
+<text x="682" y="409" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<rect x="411" y="416" width="278" height="22" fill="#FFF6DC"/>
+<text x="420" y="431" font-size="12.5" fill="#222"><tspan font-weight="normal">hall_id</tspan></text>
+<text x="570" y="431" font-size="11.5" fill="#666">int</text>
+<text x="682" y="431" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<text x="420" y="453" font-size="12.5" fill="#222"><tspan font-weight="normal">booking_type</tspan></text>
+<text x="570" y="453" font-size="11.5" fill="#666">varchar</text>
+<text x="420" y="475" font-size="12.5" fill="#222"><tspan font-weight="normal">start_time</tspan></text>
+<text x="570" y="475" font-size="11.5" fill="#666">timestamp</text>
+<text x="420" y="497" font-size="12.5" fill="#222"><tspan font-weight="normal">end_time</tspan></text>
+<text x="570" y="497" font-size="11.5" fill="#666">timestamp</text>
+<text x="420" y="519" font-size="12.5" fill="#222"><tspan font-weight="normal">status</tspan></text>
+<text x="570" y="519" font-size="11.5" fill="#666">varchar</text>
+<text x="420" y="541" font-size="12.5" fill="#222"><tspan font-weight="normal">price_kzt</tspan></text>
+<text x="570" y="541" font-size="11.5" fill="#666">numeric</text>
+<rect x="790" y="320" width="280" height="74" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="790" y="320" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="930.0" y="340" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">booking_participants</text>
+<rect x="791" y="350" width="278" height="22" fill="#E8EEF8"/>
+<text x="800" y="365" font-size="12.5" fill="#222"><tspan font-weight="bold">booking_id</tspan></text>
+<text x="950" y="365" font-size="11.5" fill="#666">int</text>
+<text x="1062" y="365" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK, FK</text>
+<rect x="791" y="372" width="278" height="22" fill="#E8EEF8"/>
+<text x="800" y="387" font-size="12.5" fill="#222"><tspan font-weight="bold">member_id</tspan></text>
+<text x="950" y="387" font-size="11.5" fill="#666">int</text>
+<text x="1062" y="387" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK, FK</text>
+<rect x="30" y="620" width="280" height="184" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="30" y="620" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="170.0" y="640" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">booking_waitlist</text>
+<rect x="31" y="650" width="278" height="22" fill="#E8EEF8"/>
+<text x="40" y="665" font-size="12.5" fill="#222"><tspan font-weight="bold">waitlist_id</tspan></text>
+<text x="190" y="665" font-size="11.5" fill="#666">int</text>
+<text x="302" y="665" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<rect x="31" y="672" width="278" height="22" fill="#FFF6DC"/>
+<text x="40" y="687" font-size="12.5" fill="#222"><tspan font-weight="normal">member_id</tspan></text>
+<text x="190" y="687" font-size="11.5" fill="#666">int</text>
+<text x="302" y="687" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<rect x="31" y="694" width="278" height="22" fill="#FFF6DC"/>
+<text x="40" y="709" font-size="12.5" fill="#222"><tspan font-weight="normal">trainer_id</tspan></text>
+<text x="190" y="709" font-size="11.5" fill="#666">int</text>
+<text x="302" y="709" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<rect x="31" y="716" width="278" height="22" fill="#FFF6DC"/>
+<text x="40" y="731" font-size="12.5" fill="#222"><tspan font-weight="normal">hall_id</tspan></text>
+<text x="190" y="731" font-size="11.5" fill="#666">int</text>
+<text x="302" y="731" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<text x="40" y="753" font-size="12.5" fill="#222"><tspan font-weight="normal">start_time</tspan></text>
+<text x="190" y="753" font-size="11.5" fill="#666">timestamp</text>
+<text x="40" y="775" font-size="12.5" fill="#222"><tspan font-weight="normal">end_time</tspan></text>
+<text x="190" y="775" font-size="11.5" fill="#666">timestamp</text>
+<text x="40" y="797" font-size="12.5" fill="#222"><tspan font-weight="normal">status</tspan></text>
+<text x="190" y="797" font-size="11.5" fill="#666">varchar</text>
+<rect x="410" y="620" width="280" height="140" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="410" y="620" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="550.0" y="640" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">halls</text>
+<rect x="411" y="650" width="278" height="22" fill="#E8EEF8"/>
+<text x="420" y="665" font-size="12.5" fill="#222"><tspan font-weight="bold">hall_id</tspan></text>
+<text x="570" y="665" font-size="11.5" fill="#666">int</text>
+<text x="682" y="665" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<text x="420" y="687" font-size="12.5" fill="#222"><tspan font-weight="normal">hall_name</tspan></text>
+<text x="570" y="687" font-size="11.5" fill="#666">varchar</text>
+<text x="682" y="687" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">UK</text>
+<text x="420" y="709" font-size="12.5" fill="#222"><tspan font-weight="normal">capacity</tspan></text>
+<text x="570" y="709" font-size="11.5" fill="#666">smallint</text>
+<text x="420" y="731" font-size="12.5" fill="#222"><tspan font-weight="normal">hourly_rate_kzt</tspan></text>
+<text x="570" y="731" font-size="11.5" fill="#666">numeric</text>
+<text x="420" y="753" font-size="12.5" fill="#222"><tspan font-weight="normal">is_active</tspan></text>
+<text x="570" y="753" font-size="11.5" fill="#666">bool</text>
+<rect x="790" y="620" width="280" height="140" fill="#fff" stroke="#1F3864" stroke-width="1.6" rx="3"/>
+<rect x="790" y="620" width="280" height="30" fill="#1F3864" rx="3"/>
+<text x="930.0" y="640" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">payments</text>
+<rect x="791" y="650" width="278" height="22" fill="#E8EEF8"/>
+<text x="800" y="665" font-size="12.5" fill="#222"><tspan font-weight="bold">payment_id</tspan></text>
+<text x="950" y="665" font-size="11.5" fill="#666">int</text>
+<text x="1062" y="665" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">PK</text>
+<rect x="791" y="672" width="278" height="22" fill="#FFF6DC"/>
+<text x="800" y="687" font-size="12.5" fill="#222"><tspan font-weight="normal">booking_id</tspan></text>
+<text x="950" y="687" font-size="11.5" fill="#666">int</text>
+<text x="1062" y="687" font-size="11.5" font-weight="bold" fill="#1F3864" text-anchor="end">FK</text>
+<text x="800" y="709" font-size="12.5" fill="#222"><tspan font-weight="normal">amount_kzt</tspan></text>
+<text x="950" y="709" font-size="11.5" fill="#666">numeric</text>
+<text x="800" y="731" font-size="12.5" fill="#222"><tspan font-weight="normal">payment_method</tspan></text>
+<text x="950" y="731" font-size="11.5" fill="#666">varchar</text>
+<text x="800" y="753" font-size="12.5" fill="#222"><tspan font-weight="normal">payment_status</tspan></text>
+<text x="950" y="753" font-size="11.5" fill="#666">varchar</text>
+<text x="30" y="864" font-size="11.5" fill="#555">Not drawn: user_sessions, email_verification_tokens, password_reset_tokens and audit_log (each has a foreign key to users);</text>
+<text x="30" y="880" font-size="11.5" fill="#555">login_lockouts and login_ip_lockouts (no foreign keys). All 15 tables and 16 foreign keys are listed in docs/er-diagram.md.</text>
+</svg>
