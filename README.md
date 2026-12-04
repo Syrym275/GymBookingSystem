@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Lecture day and time | Friday 9:00–12:00 |
-| Group number and name | _(to be filled in)_ |
+| Group number and name | Group 8 |
 | Team number | 8 |
 | Project name | Gym Booking System (PulseGym) |
 
