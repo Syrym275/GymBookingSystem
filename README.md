@@ -1,14 +1,110 @@
 # Gym Booking System (PulseGym)
 
-Members book personal training sessions or rent halls, pay, and get a confirmation.
+| | |
+| --- | --- |
+| Lecture day and time | _(to be filled in)_ |
+| Group number and name | _(to be filled in)_ |
+| Team number | _(to be filled in)_ |
+| Project name | Gym Booking System (PulseGym) |
 
-- `frontend/`: React + Vite, runs at http://localhost:5173
-- `backend/`: FastAPI, runs at http://127.0.0.1:8000 (API docs at `/docs`)
-- Database: PostgreSQL on Azure
+## Team
+
+| Student ID | GitHub username | My contribution |
+| --- | --- | --- |
+| 24B031832 | Syrym275 | First React/TypeScript front end for all four roles; trainer area; admin area and the trainer-application queue; hall + trainer booking; 2-hour cancellation rule; merging branches; README, docs, diagrams and demo seed for the end-term. |
+| 24B031751 | beq-sus | Email verification and email-domain check; trainer registration; password reset; Azure PostgreSQL setup; single admin account, trainer approval and audit log; group sessions; trainer emails; faster pages on Azure. |
+| 24B031840 | nursultanO6 | PostgreSQL login and registration; payment timer and slot hold; receptionist booking integration; trainer booking and attendance flow; cancelling paid bookings; automated trainer screening; waitlist notifications. |
+| 24B031959 | Batyrzhan-Orunbay | Landing page and FAQ; RU/KZ/EN language switch and trainer portraits; backend tests. |
+| 24B031836 | keneskhqn | Backend scaffold; bookings and payment on PostgreSQL; secure sessions; trainer availability; password-change security; sign-in limit per IP address; membership freeze. |
+
+## What the system does
+
+Members book personal training sessions or rent halls, pay, and get a confirmation. Gym staff run the gym from their own areas.
+
+* **Member:** register and verify email; book a **trainer**, a **hall**, or a **hall with a free trainer**; pay within a 15-minute hold; cancel up to 2 hours before the start; join a waitlist or a group session; freeze the membership.
+* **Trainer:** schedule, clients, history, statistics, availability, attendance.
+* **Receptionist:** today's sessions, unpaid bookings, member lookup, create a booking for a member.
+* **Admin:** bookings, payments, trainers (approve or reject sign-ups), halls, members, reports, staff accounts, audit log.
+
+The database refuses to book the same trainer, hall or member twice for overlapping times.
+
+## Quick start (local database, no Azure needed)
+
+You need: **Node.js 18+**, **Python 3.12+** and a local **PostgreSQL 16** (13 or newer works; the `btree_gist` extension that ships with PostgreSQL is used).
+Tested on Linux with PostgreSQL 16.15, Python 3.13 and Node 22. Use your own local PostgreSQL password where it says `YOUR_LOCAL_PASSWORD`.
+
+**1. Create an empty database**
+
+```bash
+psql -U postgres -c "CREATE DATABASE pulsegym"
+```
+
+**2. Backend: install, create tables and demo data, add demo logins, start**
+
+```bash
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+export DATABASE_URL="postgresql://postgres:YOUR_LOCAL_PASSWORD@127.0.0.1:5432/pulsegym"
+.venv/bin/python -m scripts.migrate
+.venv/bin/python ../seed/seed_demo_accounts.py
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+On Windows PowerShell use `python -m venv .venv`, `.\.venv\Scripts\python.exe` and `$env:DATABASE_URL = "..."` instead (see the detailed steps below).
+
+**3. Frontend (second terminal)**
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173/login>. Sign in with a demo login (the password is printed by the seed script):
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Member | `demo.member@pulsegym.demo` | `Demo2026!` |
+| Trainer | `demo.trainer@pulsegym.demo` | `Demo2026!` |
+| Receptionist | `demo.reception@pulsegym.demo` | `Demo2026!` |
+| Admin | `demo.admin@pulsegym.demo` | `Demo2026!` |
+
+These are demo accounts for a local database only. The seed script refuses to run against a database on another computer. More about the demo data: [`seed/README.md`](seed/README.md).
+
+Run the automated tests (no database needed, they use mocks): `cd backend`, `.venv/bin/pip install -r requirements-dev.txt`, `.venv/bin/python -m unittest discover -s tests`. All 221 pass.
+
+## Status of the 4 demo components
+
+| Component | Status | What is done | Code |
+| --- | --- | --- | --- |
+| 5 or more functions | Works | Register with email verification; book a trainer, a hall, or both; pay with a 15-minute hold; cancel with the 2-hour rule; waitlist; group sessions; membership freeze; trainer schedule, statistics and availability; reception tools; admin tools. | [`BookSession.tsx`](frontend/src/pages/member/BookSession.tsx), [`bookings.py`](backend/app/bookings.py), [`payments.py`](backend/app/payments.py) |
+| Multi-language | Works | Russian, Kazakh and English (993 texts each); switch on every page. Error messages sent by the server are English only. | [`i18n/`](frontend/src/i18n) |
+| Search | Works | Admin: bookings (member, phone, BK number), members, audit log; reception: member lookup; trainer: clients. | [`admin/Bookings.tsx`](frontend/src/pages/admin/Bookings.tsx), [`reception/MemberLookup.tsx`](frontend/src/pages/reception/MemberLookup.tsx) |
+| Admin panel | Works | Overview, bookings, payments, trainers (approve sign-ups), halls, members, reports, staff accounts, audit log. Known limits: one shared admin login, no two-factor sign-in. | [`pages/admin/`](frontend/src/pages/admin), [`admin.py`](backend/app/admin.py) |
+
+Screenshots are in [`docs/screenshots/`](docs/screenshots).
+
+## Project layout
+
+| Folder or file | What it is |
+| --- | --- |
+| `frontend/` | The web app (React, TypeScript, Vite). This is the front-end part of the source code. |
+| `backend/` | The API (FastAPI, `backend/app`), SQL migrations (`backend/sql`) and tests (`backend/tests`). This is the back-end part of the source code. |
+| `seed/` | Demo logins and notes on the demo data ([`seed/README.md`](seed/README.md)). |
+| `docs/` | Aim and objectives, competitor analysis, SWOT, use-case diagram, ER diagram, screenshots. |
+| `AI_USAGE.md` | Which AI tools we used and what we checked. |
+| `.env.example`, `backend/.env.example` | Names of the environment variables. No real values. |
+
+Documents: [aim and objectives](docs/aim-and-objectives.md), [competitor analysis](docs/competitor-analysis.md), [SWOT](docs/swot.md), [use-case diagram](docs/use-case-diagram.md), [ER diagram](docs/er-diagram.md).
+
+---
+
+# Detailed setup with the shared Azure database (team)
+
+The commands below are for Windows PowerShell, starting in the project folder. The team works on one shared PostgreSQL database on Azure. If you only want to try the system, use the quick start above.
 
 **You need:** Node.js 18+, Python 3.12+, and the database connection string (ask the team).
-
-Commands are for Windows PowerShell, starting in the project folder.
 
 ## 1. Database connection string
 
@@ -65,7 +161,7 @@ Open http://localhost:5173. To check that the backend works, open http://127.0.0
 2. **Verify your email.** Without mail settings, the link is printed in terminal 1. Copy it into the browser. You can't book until the email is verified.
 3. **Log in, book and pay.**
 
-The demo login buttons don't work. Create a real account.
+On the shared database the demo login buttons do not work: create a real account. (On a local database you can use the demo logins from the quick start.)
 
 ## 5. The admin account
 
