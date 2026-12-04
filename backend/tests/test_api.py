@@ -629,7 +629,7 @@ class EmailVerificationTests(unittest.TestCase):
         self.assertEqual(response.json(), {"status": "verified", "email": "a@b.kz", "already_verified": False})
         self.assertEqual(self.cursor.execute.call_args_list[0].args[1], (token_hash(self.token),))
         sql = self.sql()
-        self.assertIn("UPDATE users SET email_verified = TRUE, email_verified_at = CURRENT_TIMESTAMP WHERE user_id = %s", sql)
+        self.assertIn("UPDATE users SET email_verified = TRUE, email_verified_at = CURRENT_TIMESTAMP WHERE user_id = %s RETURNING role, trainer_id, email", sql)
         self.assertIn("UPDATE email_verification_tokens SET used_at = CURRENT_TIMESTAMP WHERE token_id = %s", sql)
         self.assertEqual(self.connect.call_count, 1)  # one connection, one transaction
 

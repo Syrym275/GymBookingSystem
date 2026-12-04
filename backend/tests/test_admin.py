@@ -140,7 +140,10 @@ class AdminApiTests(unittest.TestCase):
             payment_status=None, provider_txn_ref=None, payment_created_at=None, paid_at=None,
         )
         # The None is the trainer email lookup (no trainer login); see test_trainer_notifications.
-        self.cursor.fetchone.side_effect = [{"status": "confirmed", "started": False}, None, booking]
+        # The dict is the cancelled booking that is re-read to look for waitlist requests.
+        released = dict(booking_id=5, booking_type="training", trainer_id=1, hall_id=None,
+                        start_time=booking["start_time"], end_time=booking["end_time"])
+        self.cursor.fetchone.side_effect = [{"status": "confirmed", "started": False}, None, released, booking]
         response = self.client.post("/admin/bookings/5/status", json={"status": "cancelled"})
         self.assertEqual(response.status_code, 200)
         self.assertTrue(any("SET payment_status = 'refunded'" in q for q in self.executed()))
