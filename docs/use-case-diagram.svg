@@ -1,85 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="960" viewBox="0 0 1300 960" font-family="Arial, Helvetica, sans-serif">
-<rect width="1300" height="960" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1084" height="960" viewBox="0 0 1084 960" font-family="Arial, Helvetica, sans-serif">
+<rect width="1084" height="960" fill="#fff"/>
 <text x="30" y="36" font-size="22" font-weight="bold" fill="#1F3864">Use-case diagram: Gym Booking System (PulseGym)</text>
-<text x="30" y="58" font-size="12.5" fill="#555">4 actors, 21 use cases. Each actor is a login role in the system; every use case is a screen or action that exists in the code.</text>
-<rect x="235" y="90" width="830" height="840" rx="10" fill="#F7F9FC" stroke="#1F3864" stroke-width="1.8" stroke-dasharray="7 4"/>
-<text x="650.0" y="114" font-size="14" font-weight="bold" fill="#1F3864" text-anchor="middle">System boundary: Gym Booking System</text>
-<line x1="119" y1="301.0" x2="257" y2="313.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="143.0" x2="257" y2="483.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="143.0" x2="275.0" y2="143.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="211.0" x2="275.0" y2="211.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="279.0" x2="275.0" y2="279.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="347.0" x2="275.0" y2="347.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="415.0" x2="275.0" y2="415.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="483.0" x2="275.0" y2="483.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="119" y1="701.0" x2="257" y2="713.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="577.0" x2="257" y2="849.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="577.0" x2="275.0" y2="577.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="645.0" x2="275.0" y2="645.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="713.0" x2="275.0" y2="713.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="781.0" x2="275.0" y2="781.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="257" y1="849.0" x2="275.0" y2="849.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1181" y1="233.0" x2="1043" y2="245.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="143.0" x2="1043" y2="347.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="143.0" x2="1025.0" y2="143.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="211.0" x2="1025.0" y2="211.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="279.0" x2="1025.0" y2="279.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="347.0" x2="1025.0" y2="347.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1181" y1="599.0" x2="1043" y2="611.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="441.0" x2="1043" y2="781.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="441.0" x2="1025.0" y2="441.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="509.0" x2="1025.0" y2="509.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="577.0" x2="1025.0" y2="577.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="645.0" x2="1025.0" y2="645.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="713.0" x2="1025.0" y2="713.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<line x1="1043" y1="781.0" x2="1025.0" y2="781.0" stroke="#7A8AA8" stroke-width="1.4"/>
-<ellipse cx="440" cy="143.0" rx="165.0" ry="23.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="147.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Register and verify email</text>
-<ellipse cx="440" cy="211.0" rx="165.0" ry="23.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="215.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Book a trainer, a hall, or both</text>
-<ellipse cx="440" cy="279.0" rx="165.0" ry="23.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="283.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Pay for a booking (15-minute hold)</text>
-<ellipse cx="440" cy="347.0" rx="165.0" ry="23.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="351.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Cancel a booking (2-hour rule)</text>
-<ellipse cx="440" cy="415.0" rx="165.0" ry="23.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="412.0" font-size="13" fill="#1a1a1a" text-anchor="middle">Join the waitlist or a group</text>
-<text x="440" y="427.0" font-size="13" fill="#1a1a1a" text-anchor="middle">session</text>
-<ellipse cx="440" cy="483.0" rx="165.0" ry="23.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="487.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Freeze the membership</text>
-<ellipse cx="440" cy="577.0" rx="165.0" ry="23.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="581.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Apply to become a trainer</text>
-<ellipse cx="440" cy="645.0" rx="165.0" ry="23.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="649.5" font-size="13" fill="#1a1a1a" text-anchor="middle">View schedule and clients</text>
-<ellipse cx="440" cy="713.0" rx="165.0" ry="23.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="717.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Mark attendance</text>
-<ellipse cx="440" cy="781.0" rx="165.0" ry="23.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="785.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Set availability</text>
-<ellipse cx="440" cy="849.0" rx="165.0" ry="23.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
-<text x="440" y="853.5" font-size="13" fill="#1a1a1a" text-anchor="middle">View statistics</text>
-<ellipse cx="860" cy="143.0" rx="165.0" ry="23.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="147.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Look up a member</text>
-<ellipse cx="860" cy="211.0" rx="165.0" ry="23.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="215.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Create a booking for a member</text>
-<ellipse cx="860" cy="279.0" rx="165.0" ry="23.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="276.0" font-size="13" fill="#1a1a1a" text-anchor="middle">See today's sessions and unpaid</text>
-<text x="860" y="291.0" font-size="13" fill="#1a1a1a" text-anchor="middle">bookings</text>
-<ellipse cx="860" cy="347.0" rx="165.0" ry="23.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="351.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Search all bookings</text>
-<ellipse cx="860" cy="441.0" rx="165.0" ry="23.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="438.0" font-size="13" fill="#1a1a1a" text-anchor="middle">Approve or reject trainer</text>
-<text x="860" y="453.0" font-size="13" fill="#1a1a1a" text-anchor="middle">applications</text>
-<ellipse cx="860" cy="509.0" rx="165.0" ry="23.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="513.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Manage trainers, halls and members</text>
-<ellipse cx="860" cy="577.0" rx="165.0" ry="23.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="581.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Create staff accounts</text>
-<ellipse cx="860" cy="645.0" rx="165.0" ry="23.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="649.5" font-size="13" fill="#1a1a1a" text-anchor="middle">Change a booking status (refund)</text>
-<ellipse cx="860" cy="713.0" rx="165.0" ry="23.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="717.5" font-size="13" fill="#1a1a1a" text-anchor="middle">View reports and export CSV</text>
-<ellipse cx="860" cy="781.0" rx="165.0" ry="23.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
-<text x="860" y="785.5" font-size="13" fill="#1a1a1a" text-anchor="middle">View the audit log</text>
-<circle cx="95" cy="275.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="95" y1="287.0" x2="95" y2="327.0" stroke="#1F3864" stroke-width="2.4"/><line x1="73" y1="301.0" x2="117" y2="301.0" stroke="#1F3864" stroke-width="2.4"/><line x1="95" y1="327.0" x2="78" y2="359.0" stroke="#1F3864" stroke-width="2.4"/><line x1="95" y1="327.0" x2="112" y2="359.0" stroke="#1F3864" stroke-width="2.4"/><text x="95" y="383.0" font-size="15" font-weight="bold" fill="#1F3864" text-anchor="middle">Member</text>
-<circle cx="95" cy="675.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="95" y1="687.0" x2="95" y2="727.0" stroke="#1F3864" stroke-width="2.4"/><line x1="73" y1="701.0" x2="117" y2="701.0" stroke="#1F3864" stroke-width="2.4"/><line x1="95" y1="727.0" x2="78" y2="759.0" stroke="#1F3864" stroke-width="2.4"/><line x1="95" y1="727.0" x2="112" y2="759.0" stroke="#1F3864" stroke-width="2.4"/><text x="95" y="783.0" font-size="15" font-weight="bold" fill="#1F3864" text-anchor="middle">Trainer</text>
-<circle cx="1205" cy="207.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="1205" y1="219.0" x2="1205" y2="259.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1183" y1="233.0" x2="1227" y2="233.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1205" y1="259.0" x2="1188" y2="291.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1205" y1="259.0" x2="1222" y2="291.0" stroke="#1F3864" stroke-width="2.4"/><text x="1205" y="315.0" font-size="15" font-weight="bold" fill="#1F3864" text-anchor="middle">Receptionist</text>
-<circle cx="1205" cy="573.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="1205" y1="585.0" x2="1205" y2="625.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1183" y1="599.0" x2="1227" y2="599.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1205" y1="625.0" x2="1188" y2="657.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1205" y1="625.0" x2="1222" y2="657.0" stroke="#1F3864" stroke-width="2.4"/><text x="1205" y="681.0" font-size="15" font-weight="bold" fill="#1F3864" text-anchor="middle">Admin</text>
+<text x="30" y="58" font-size="13" fill="#555">4 actors, 21 use cases. Each actor is a login role in the system; every use case is a screen or action that exists in the code.</text>
+<rect x="125" y="90" width="834" height="840" rx="10" fill="#F7F9FC" stroke="#1F3864" stroke-width="1.8" stroke-dasharray="7 4"/>
+<text x="542.0" y="114" font-size="14" font-weight="bold" fill="#1F3864" text-anchor="middle">System boundary: Gym Booking System</text>
+<line x1="86" y1="307.0" x2="147" y2="319.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="144.0" x2="147" y2="494.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="144.0" x2="175.0" y2="144.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="214.0" x2="175.0" y2="214.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="284.0" x2="175.0" y2="284.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="354.0" x2="175.0" y2="354.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="424.0" x2="175.0" y2="424.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="494.0" x2="175.0" y2="494.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="86" y1="718.0" x2="147" y2="730.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="590.0" x2="147" y2="870.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="590.0" x2="175.0" y2="590.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="660.0" x2="175.0" y2="660.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="730.0" x2="175.0" y2="730.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="800.0" x2="175.0" y2="800.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="147" y1="870.0" x2="175.0" y2="870.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="998" y1="237.0" x2="937" y2="249.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="144.0" x2="937" y2="354.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="144.0" x2="911.0" y2="144.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="214.0" x2="911.0" y2="214.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="284.0" x2="911.0" y2="284.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="354.0" x2="911.0" y2="354.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="998" y1="613.0" x2="937" y2="625.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="450.0" x2="937" y2="800.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="450.0" x2="911.0" y2="450.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="520.0" x2="911.0" y2="520.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="590.0" x2="911.0" y2="590.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="660.0" x2="911.0" y2="660.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="730.0" x2="911.0" y2="730.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<line x1="937" y1="800.0" x2="911.0" y2="800.0" stroke="#7A8AA8" stroke-width="1.4"/>
+<ellipse cx="350" cy="144.0" rx="175.0" ry="24.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="149.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Register and verify email</text>
+<ellipse cx="350" cy="214.0" rx="175.0" ry="24.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="219.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Book a trainer, a hall, or both</text>
+<ellipse cx="350" cy="284.0" rx="175.0" ry="24.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="289.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Pay for a booking (15-minute hold)</text>
+<ellipse cx="350" cy="354.0" rx="175.0" ry="24.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="359.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Cancel a booking (2-hour rule)</text>
+<ellipse cx="350" cy="424.0" rx="175.0" ry="24.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="429.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Join the waitlist or a group session</text>
+<ellipse cx="350" cy="494.0" rx="175.0" ry="24.0" fill="#DDEBF7" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="499.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Freeze the membership</text>
+<ellipse cx="350" cy="590.0" rx="175.0" ry="24.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="595.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Apply to become a trainer</text>
+<ellipse cx="350" cy="660.0" rx="175.0" ry="24.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="665.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">View schedule and clients</text>
+<ellipse cx="350" cy="730.0" rx="175.0" ry="24.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="735.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Mark attendance</text>
+<ellipse cx="350" cy="800.0" rx="175.0" ry="24.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="805.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Set availability</text>
+<ellipse cx="350" cy="870.0" rx="175.0" ry="24.0" fill="#E2F0D9" stroke="#1F3864" stroke-width="1.4"/>
+<text x="350" y="875.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">View statistics</text>
+<ellipse cx="736" cy="144.0" rx="175.0" ry="24.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="149.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Look up a member</text>
+<ellipse cx="736" cy="214.0" rx="175.0" ry="24.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="219.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Create a booking for a member</text>
+<ellipse cx="736" cy="284.0" rx="175.0" ry="24.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="281.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">See today's sessions and unpaid</text>
+<text x="736" y="297.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">bookings</text>
+<ellipse cx="736" cy="354.0" rx="175.0" ry="24.0" fill="#FFF2CC" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="359.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Search all bookings</text>
+<ellipse cx="736" cy="450.0" rx="175.0" ry="24.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="447.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Approve or reject trainer</text>
+<text x="736" y="463.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">applications</text>
+<ellipse cx="736" cy="520.0" rx="175.0" ry="24.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="525.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Manage trainers, halls and members</text>
+<ellipse cx="736" cy="590.0" rx="175.0" ry="24.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="595.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Create staff accounts</text>
+<ellipse cx="736" cy="660.0" rx="175.0" ry="24.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="665.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Change a booking status (refund)</text>
+<ellipse cx="736" cy="730.0" rx="175.0" ry="24.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="735.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">View reports and export CSV</text>
+<ellipse cx="736" cy="800.0" rx="175.0" ry="24.0" fill="#F8D7DA" stroke="#1F3864" stroke-width="1.4"/>
+<text x="736" y="805.0" font-size="14.5" fill="#1a1a1a" text-anchor="middle">View the audit log</text>
+<circle cx="62" cy="281.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="62" y1="293.0" x2="62" y2="333.0" stroke="#1F3864" stroke-width="2.4"/><line x1="40" y1="307.0" x2="84" y2="307.0" stroke="#1F3864" stroke-width="2.4"/><line x1="62" y1="333.0" x2="45" y2="365.0" stroke="#1F3864" stroke-width="2.4"/><line x1="62" y1="333.0" x2="79" y2="365.0" stroke="#1F3864" stroke-width="2.4"/><text x="62" y="389.0" font-size="16" font-weight="bold" fill="#1F3864" text-anchor="middle">Member</text>
+<circle cx="62" cy="692.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="62" y1="704.0" x2="62" y2="744.0" stroke="#1F3864" stroke-width="2.4"/><line x1="40" y1="718.0" x2="84" y2="718.0" stroke="#1F3864" stroke-width="2.4"/><line x1="62" y1="744.0" x2="45" y2="776.0" stroke="#1F3864" stroke-width="2.4"/><line x1="62" y1="744.0" x2="79" y2="776.0" stroke="#1F3864" stroke-width="2.4"/><text x="62" y="800.0" font-size="16" font-weight="bold" fill="#1F3864" text-anchor="middle">Trainer</text>
+<circle cx="1022" cy="211.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="1022" y1="223.0" x2="1022" y2="263.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1000" y1="237.0" x2="1044" y2="237.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1022" y1="263.0" x2="1005" y2="295.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1022" y1="263.0" x2="1039" y2="295.0" stroke="#1F3864" stroke-width="2.4"/><text x="1022" y="319.0" font-size="16" font-weight="bold" fill="#1F3864" text-anchor="middle">Receptionist</text>
+<circle cx="1022" cy="587.0" r="12" fill="#fff" stroke="#1F3864" stroke-width="2.4"/><line x1="1022" y1="599.0" x2="1022" y2="639.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1000" y1="613.0" x2="1044" y2="613.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1022" y1="639.0" x2="1005" y2="671.0" stroke="#1F3864" stroke-width="2.4"/><line x1="1022" y1="639.0" x2="1039" y2="671.0" stroke="#1F3864" stroke-width="2.4"/><text x="1022" y="695.0" font-size="16" font-weight="bold" fill="#1F3864" text-anchor="middle">Admin</text>
 </svg>

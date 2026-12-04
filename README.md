@@ -70,6 +70,8 @@ Open <http://localhost:5173/login>. Sign in with a demo login (the password is p
 | Receptionist | `demo.reception@pulsegym.demo` | `Demo2026!` |
 | Admin | `demo.admin@pulsegym.demo` | `Demo2026!` |
 
+Without SMTP settings the backend prints e-mails (the verification link, trainer notices) in its own terminal instead of sending them, so a newly registered account gets its verification link there. The four demo logins are already verified.
+
 These are demo accounts for a local database only. The seed script refuses to run against a database on another computer. More about the demo data: [`seed/README.md`](seed/README.md).
 
 Run the automated tests (no database needed, they use mocks): `cd backend`, `.venv/bin/pip install -r requirements-dev.txt`, `.venv/bin/python -m unittest discover -s tests`. All 221 pass.
@@ -92,11 +94,11 @@ Screenshots are in [`docs/screenshots/`](docs/screenshots).
 | `frontend/` | The web app (React, TypeScript, Vite). This is the front-end part of the source code. |
 | `backend/` | The API (FastAPI, `backend/app`), SQL migrations (`backend/sql`) and tests (`backend/tests`). This is the back-end part of the source code. |
 | `seed/` | Demo logins and notes on the demo data ([`seed/README.md`](seed/README.md)). |
-| `docs/` | Aim and objectives, competitor analysis, SWOT, use-case diagram, ER diagram, screenshots. |
+| `docs/` | Aim and objectives, competitor analysis, SWOT, use-case diagram, ER diagram, architecture diagram, screenshots. |
 | `AI_USAGE.md` | Which AI tools we used and what we checked. |
 | `.env.example`, `backend/.env.example` | Names of the environment variables. No real values. |
 
-Documents: [aim and objectives](docs/aim-and-objectives.md), [competitor analysis](docs/competitor-analysis.md), [SWOT](docs/swot.md), [use-case diagram](docs/use-case-diagram.md), [ER diagram](docs/er-diagram.md).
+Documents: [aim and objectives](docs/aim-and-objectives.md), [competitor analysis](docs/competitor-analysis.md), [SWOT](docs/swot.md), [use-case diagram](docs/use-case-diagram.md), [ER diagram](docs/er-diagram.md), [architecture diagram](docs/architecture-diagram.png).
 
 ---
 

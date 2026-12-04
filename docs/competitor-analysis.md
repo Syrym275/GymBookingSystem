@@ -2,7 +2,7 @@
 
 We looked at three real products that a gym or a member could use instead of our system: one international booking
 platform and two that are used in Kazakhstan. The facts below come from the public pages listed under **Sources**
-(checked on 4 December 2026). Where we could not find something, we say so; we do not guess. Prices are not
+(read through web-search summaries on 4 December 2026; open the pages to check them). Where we could not find something, we say so; we do not guess. Prices are not
 compared because we could not confirm current numbers.
 
 | Competitor | What they do well | Weak points | How we are different |
