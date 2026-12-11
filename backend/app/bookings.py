@@ -320,7 +320,7 @@ def create_booking(
                         status,
                         price_kzt,
                         created_at,
-                        payment_expires_at
+                        (payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at
                     """,
                     (
                         input.member_id,
@@ -377,7 +377,7 @@ def list_member_bookings(
                         b.status,
                         b.price_kzt,
                         b.created_at,
-                        b.payment_expires_at,
+                        (b.payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at,
                         m.full_name AS member_name,
                         CASE WHEN %s::integer IS NULL THEN m.phone ELSE NULL END AS member_phone,
                         m.membership_plan AS member_membership_plan,
@@ -480,7 +480,7 @@ def cancel_booking(
                         status,
                         price_kzt,
                         created_at,
-                        payment_expires_at
+                        (payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at
                     """,
                     (booking_id,),
                 )
@@ -569,7 +569,7 @@ def mark_booking_attendance(
                     SELECT
                         b.booking_id, b.member_id, b.booking_type, b.trainer_id, b.hall_id,
                         b.start_time, b.end_time, b.status, b.price_kzt, b.created_at,
-                        b.payment_expires_at, m.full_name AS member_name,
+                        (b.payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at, m.full_name AS member_name,
                         CASE WHEN %s::integer IS NULL THEN m.phone ELSE NULL END AS member_phone,
                         m.membership_plan AS member_membership_plan,
                         m.membership_expires_on AS member_membership_expires_on,
@@ -616,7 +616,7 @@ def get_booking(
                         b.status,
                         b.price_kzt,
                         b.created_at,
-                        b.payment_expires_at,
+                        (b.payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at,
                         m.full_name AS member_name,
                         CASE WHEN %s THEN NULL ELSE m.phone END AS member_phone,
                         m.membership_plan AS member_membership_plan,
@@ -672,7 +672,7 @@ def expire_booking(
                         status,
                         price_kzt,
                         created_at,
-                        payment_expires_at
+                        (payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at
                     FROM bookings
                     WHERE booking_id = %s
                     """,

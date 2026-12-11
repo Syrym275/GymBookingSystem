@@ -36,34 +36,29 @@ export default function Payment() {
   const [declined, setDeclined] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
-  // Hold countdown. (Demo: starts at 15:00 whenever this page opens.)
+  // Hold countdown to payment_expires_at (sent by the API with its timezone offset).
   const [secondsLeft, setSecondsLeft] = useState(0);
   const pending = booking.data?.status === 'pending';
 
   useEffect(() => {
-  const deadline = booking.data?.payment_expires_at;
+    const deadline = booking.data?.payment_expires_at;
+    if (!pending || !deadline) return;
 
-  if (!pending || !deadline) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const updateCountdown = () => {
+      const remaining = Math.max(0, Math.ceil((new Date(deadline).getTime() - Date.now()) / 1000));
+      setSecondsLeft(remaining);
+      if (remaining === 0) {
+        clearInterval(timer);
+        void expireBooking(id).catch(() => undefined).then(booking.reload);
+      }
+      return remaining;
+    };
 
-  const updateCountdown = () => {
-    const remaining = Math.max(
-      0,
-      Math.ceil((new Date(deadline).getTime() - Date.now()) / 1000),
-    );
-
-    setSecondsLeft(remaining);
-
-    if (remaining === 0) {
-      void expireBooking(id).then(booking.reload);
-    }
-  };
-
-  updateCountdown();
-
-  const timer = setInterval(updateCountdown, 1000);
-
-  return () => clearInterval(timer);
-}, [pending, booking.data?.payment_expires_at, id]);
+    if (updateCountdown() === 0) return;
+    timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, [pending, booking.data?.payment_expires_at, id]);
 
   if (booking.error) return <ErrorNote message={booking.error} />;
   if (!booking.data) return <Loading />;

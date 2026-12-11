@@ -102,7 +102,7 @@ def pay_booking(
                         status,
                         price_kzt,
                         created_at,
-                        payment_expires_at
+                        (payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at
                     FROM bookings
                     WHERE booking_id = %s
                     FOR UPDATE
@@ -191,7 +191,7 @@ def pay_booking(
                         status,
                         price_kzt,
                         created_at,
-                        payment_expires_at
+                        (payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at
                     FROM bookings
                     WHERE booking_id = %s
                     """,

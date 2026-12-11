@@ -510,7 +510,7 @@ def extend_membership(member_id: Id, input: MembershipExtendRequest, admin: Admi
 ADMIN_BOOKING_QUERY = """
     SELECT
         b.booking_id, b.member_id, b.booking_type, b.trainer_id, b.hall_id,
-        b.start_time, b.end_time, b.status, b.price_kzt, b.created_at, b.payment_expires_at,
+        b.start_time, b.end_time, b.status, b.price_kzt, b.created_at, (b.payment_expires_at AT TIME ZONE current_setting('TimeZone')) AS payment_expires_at,
         m.full_name AS member_name, m.phone AS member_phone, m.email AS member_email,
         m.membership_plan AS member_membership_plan,
         m.membership_expires_on AS member_membership_expires_on,
